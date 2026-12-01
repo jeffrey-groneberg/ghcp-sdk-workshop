@@ -34,7 +34,7 @@ Native Zensical; no custom CSS, fonts, palette, or template overrides. Code bloc
 
 THESIS: The guide teaches an agent loop by showing it at work. Every lesson opens on a real artifact (a prompt, a trace, a report) whose numbered outlines point at the exact lines that produce it. It refuses the category default: a README wall of steps and code dumps with no evidence of what the agent did.
 
-OWN-WORLD: Native Zensical, untouched: default indigo primary, system type, admonitions, titled copyable code blocks, top tabs, the header language switcher. The product's own material carries the identity: light terminal captures with indigo (#4051b5) numbered outlines and ❶-❹ legends, white-ground MAI diagrams captioned as generated.
+OWN-WORLD: Native Zensical, untouched: default indigo primary, the theme's own type (Inter and JetBrains Mono), admonitions, titled copyable code blocks, top tabs, the header language switcher. The product's own material carries the identity: light terminal captures with indigo (#4051b5) numbered outlines and ❶-❹ legends, white-ground MAI diagrams captioned as generated.
 
 STORY: The visitor understands that one goal plus bounded tools makes an agent, believes it because each trace line maps to code they wrote, completes the three exercises, runs baseline, unchanged, and changed, then stops their Codespace.
 

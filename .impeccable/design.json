@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T16:30:00+08:00",
+  "title": "Design System: Webpage Watcher Workshop",
+  "extensions": {
+    "colorMeta": {
+      "theme-indigo": { "role": "primary", "displayName": "Theme Indigo", "canonical": "#4051b5", "tonalRamp": ["#06091c", "#192148", "#2d3982", "#4455ba", "#6278e0", "#8aa0f2", "#b8c7f9", "#e9eefe"] },
+      "signal-indigo": { "role": "secondary", "displayName": "Signal Indigo", "canonical": "#526cfe", "tonalRamp": ["#040822", "#141e54", "#253199", "#394ada", "#5671ff", "#849ffe", "#b5c7fe", "#e9eefe"] },
+      "why-green": { "role": "tertiary", "displayName": "Why Green", "canonical": "#64dd17", "tonalRamp": ["#020f00", "#0e2d00", "#1f4f02", "#2f7302", "#429a05", "#66be3e", "#a7da94", "#dcf9d2"] },
+      "solution-green": { "role": "tertiary", "displayName": "Solution Green", "canonical": "#00c853", "tonalRamp": ["#001002", "#012e0e", "#02511e", "#02762e", "#079d40", "#4fc069", "#9edba7", "#d8f9db"] },
+      "hint-teal": { "role": "tertiary", "displayName": "Hint Teal", "canonical": "#00bfa5", "tonalRamp": ["#000f0b", "#002d25", "#034e42", "#017261", "#089783", "#51baa5", "#9fd7c9", "#d8f6ee"] },
+      "note-blue": { "role": "tertiary", "displayName": "Note Blue", "canonical": "#448aff", "tonalRamp": ["#020a1f", "#09234e", "#073c8d", "#1059c9", "#377df0", "#6ea4fe", "#abcbfe", "#e6effe"] },
+      "line-highlight-blue": { "role": "tertiary", "displayName": "Line Highlight Blue", "canonical": "#4287ff", "tonalRamp": ["#020a1f", "#09224f", "#083b8f", "#1158cb", "#377cf3", "#6fa4ff", "#abcaff", "#e6effe"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#000000de", "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#616161", "#828282", "#a5a5a5", "#c9c9c9", "#eeeeee"] },
+      "ink-muted": { "role": "neutral", "displayName": "Muted Ink", "canonical": "#0000008c", "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#616161", "#828282", "#a5a5a5", "#c9c9c9", "#eeeeee"] },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#0000000d", "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#616161", "#828282", "#a5a5a5", "#c9c9c9", "#eeeeee"] },
+      "table-rule": { "role": "neutral", "displayName": "Table Rule", "canonical": "#0000001f", "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#616161", "#828282", "#a5a5a5", "#c9c9c9", "#eeeeee"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#ffffff", "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#616161", "#828282", "#a5a5a5", "#c9c9c9", "#eeeeee"] },
+      "paper-veil": { "role": "neutral", "displayName": "Paper Veil", "canonical": "#ffffffb3", "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#616161", "#828282", "#a5a5a5", "#c9c9c9", "#eeeeee"] },
+      "code-ground": { "role": "neutral", "displayName": "Code Ground", "canonical": "#f5f5f5", "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#616161", "#828282", "#a5a5a5", "#c9c9c9", "#eeeeee"] },
+      "code-ink": { "role": "neutral", "displayName": "Code Ink", "canonical": "#36464e", "tonalRamp": ["#090c0d", "#202629", "#38444a", "#53646d", "#74858e", "#9aa8af", "#c2cbcf", "#eaeff2"] },
+      "terminal-ink": { "role": "neutral", "displayName": "Terminal Ink", "canonical": "#1f2328", "tonalRamp": ["#080b10", "#21252a", "#3e4248", "#5d6268", "#7e8389", "#a0a6ac", "#c4cad0", "#e9eff6"] },
+      "terminal-muted": { "role": "neutral", "displayName": "Terminal Muted", "canonical": "#57606a", "tonalRamp": ["#060c13", "#1e262e", "#3a434c", "#59626c", "#7a838e", "#9ca6b1", "#c0cad6", "#e5f0fc"] },
+      "terminal-rule": { "role": "neutral", "displayName": "Terminal Rule", "canonical": "#d0d7de", "tonalRamp": ["#070c10", "#20262b", "#3d4348", "#5c6268", "#7d838a", "#9fa6ad", "#c3cad1", "#e8eff7"] },
+      "terminal-bar": { "role": "neutral", "displayName": "Terminal Bar", "canonical": "#f6f8fa", "tonalRamp": ["#0a0b0d", "#242527", "#414244", "#606163", "#818284", "#a3a5a7", "#c7c9cb", "#edeff1"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The page title, one per page." },
+      "headline": { "displayName": "Headline", "purpose": "Section headings such as How it works, Build and Try one." },
+      "title": { "displayName": "Title", "purpose": "Numbered steps such as 1. Your turn: write build_session()." },
+      "body": { "displayName": "Body", "purpose": "All prose. A full English line runs to about 97 to 100 characters at 1440 px, an inherited measure and not a target." },
+      "body-compact": { "displayName": "Body Compact", "purpose": "Text inside callouts, folds and tables." },
+      "label": { "displayName": "Label", "purpose": "Sidebar, tabs, breadcrumbs, search and back-to-top; the current sidebar entry is 500 and section names are 700." },
+      "site-title": { "displayName": "Site Title", "purpose": "The site name in the header, which gives way to the page title on scroll." },
+      "code": { "displayName": "Code", "purpose": "JetBrains Mono with ligatures off, in code blocks and inline code." },
+      "code-title": { "displayName": "Code Title", "purpose": "The file name above a code block: starter.py, Your turn: starter.py, or a file name with (excerpt)." },
+      "capture-mono": { "displayName": "Capture Mono", "purpose": "Terminal text inside build-map captures, rendered at 2x; commands bold." }
+    },
+    "shadows": [
+      { "name": "floating", "value": "0 0.2rem 0.5rem #0000001a, 0 0 0.05rem #00000040", "purpose": "Theme level two: the language menu, the back-to-top pill, and the mobile table-of-contents button and popover." },
+      { "name": "overlay", "value": "0 0.2rem 0.5rem #0003, 0 0 0.05rem #00000059", "purpose": "Theme level three: the open mobile drawer and the Copied to clipboard toast." },
+      { "name": "header-rule", "value": "0 0.05rem 0 #0000000d", "purpose": "The hairline under the sticky header once content scrolls beneath it." },
+      { "name": "capture-keyline", "value": "0 0 0 2px rgba(255, 255, 255, 0.85)", "purpose": "White keyline around build-map outlines that separates them from neighboring text; not depth." },
+      { "name": "capture-badge-ring", "value": "0 0 0 3px #fff", "purpose": "White ring around build-map badges; not depth." }
+    ],
+    "motion": [
+      { "name": "ease-out-theme", "value": "cubic-bezier(0.1, 0.7, 0.1, 1)", "purpose": "Theme entrances: tab labels, the language menu and the header title swap." },
+      { "name": "ease-standard", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "The sliding content-tab indicator (225ms) and the back-to-top pill." },
+      { "name": "duration-state", "value": "250ms", "purpose": "Color and background changes on sidebar links, menu items and permalinks, and the quarter turn of a fold chevron." },
+      { "name": "duration-quick", "value": "125ms", "purpose": "Inline code, table rows and the back-to-top pill." },
+      { "name": "reduced-motion", "value": "@media (prefers-reduced-motion) { *, ::before, ::after { transition: none !important } }", "purpose": "The theme drops every transition, and the walkthrough GIF swaps to its still poster through <picture>." },
+      { "name": "walkthrough-loop", "value": "27.15s, 18 frames, looping", "purpose": "The only animation in content: a compressed replay of recorded runs that ends on the report." }
+    ],
+    "breakpoints": [
+      { "name": "small", "value": "45em" },
+      { "name": "medium", "value": "60em" },
+      { "name": "large", "value": "76.25em" },
+      { "name": "wide", "value": "100em" },
+      { "name": "x-wide", "value": "125em" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Titled code block",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "Code Ink on Code Ground under a bold file-name bar, with a highlighted build-map label band and the copy icon that wakes on hover.",
+      "html": "<div class='ds-code'><span class='ds-code__title'>starter.py</span><div class='ds-code__body'><button class='ds-code__copy' type='button' aria-label='Copy to clipboard'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m15 11-3 3 3 3M16 4h2a2 2 0 0 1 2 2v4M20 14h-8'/><path d='M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2'/><rect width='8' height='4' x='8' y='2' rx='1'/></svg></button><pre><code><span class='ds-code__hll'><span class='ds-code__c'># ❶</span></span><span class='ds-code__hll'>mcp={<span class='ds-code__s'>\"servers\"</span>: {<span class='ds-code__s'>\"playwright\"</span>: run.mcp_server()}},</span>permissions={<span class='ds-code__s'>\"on_request\"</span>: guard.permission},\nhooks={<span class='ds-code__s'>\"handlers\"</span>: guard.hooks()},</code></pre></div></div>",
+      "css": ".ds-code { max-width: 560px; font-family: Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; letter-spacing: -0.01em; } .ds-code__title { display: block; padding: 8.4px 15px; font-size: 12.75px; font-weight: 700; color: var(--md-default-fg-color, #000000de); background: var(--md-code-bg-color, #f5f5f5); border-bottom: 1px solid var(--md-default-fg-color--lightest, #0000000d); border-radius: 8px 8px 0 0; } .ds-code__body { position: relative; } .ds-code pre { margin: 0; } .ds-code code { display: block; padding: 10.5px 16px; overflow: auto; white-space: pre; font: 400 12.8px/1.5 'JetBrains Mono', SFMono-Regular, Consolas, Menlo, monospace; font-variant-ligatures: none; color: var(--md-code-fg-color, #36464e); background: var(--md-code-bg-color, #f5f5f5); border-radius: 0 0 8px 8px; } .ds-code__hll { display: block; margin: 0 -16px; padding: 0 16px; background: var(--md-code-hl-color--light, #4287ff1a); box-shadow: 2px 0 0 0 var(--md-code-hl-color, #4287ff) inset; } .ds-code__c { color: var(--md-default-fg-color--light, #0000008c); } .ds-code__s { color: var(--md-code-hl-string-color, #1c7d4d); } .ds-code__copy { position: absolute; top: 8px; right: 8px; width: 19px; height: 19px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--md-default-fg-color--lightest, #0000000d); border-radius: 2px; transition: color 0.25s; } .ds-code__copy svg { display: block; width: 100%; height: 100%; } .ds-code__body:hover .ds-code__copy { color: var(--md-default-fg-color--light, #0000008c); } .ds-code__copy:hover { color: var(--md-accent-fg-color, #526cfe); } .ds-code__copy:focus-visible { color: var(--md-accent-fg-color, #526cfe); outline: 2px solid var(--md-accent-fg-color, #526cfe); outline-offset: 2px; }"
+    },
+    {
+      "name": "Why-callout",
+      "kind": "card",
+      "refersTo": "callout-why",
+      "description": "The open question admonition that starts each exercise and step: Why Green wash, Lucide question icon, a bold Why title and Ink text.",
+      "html": "<div class='ds-callout'><p class='ds-callout__title'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='10'/><path d='M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5M12 17h.01'/></svg>Why does the app decide permissions, not the model?</p><p>The model only requests actions. Your hooks see every tool call before and after it runs, and the runtime asks your <code>permissions</code> handler before it reads a file or runs an MCP or custom tool.</p></div>",
+      "css": ".ds-callout { display: flow-root; max-width: 560px; padding: 0 16px; font: 400 12.8px/1.8 Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; letter-spacing: -0.01em; color: var(--md-default-fg-color, #000000de); background: #64dd171a; border-radius: 8px; } .ds-callout__title { position: relative; margin: 12px 0 12.8px; padding-left: 32px; font-weight: 700; } .ds-callout__title svg { position: absolute; left: 0; top: 0.125em; width: 20px; height: 20px; color: #64dd17; } .ds-callout p { margin: 0 0 12px; } .ds-callout code { padding: 0.2em 0.4em; font: 0.8533em 'JetBrains Mono', SFMono-Regular, Consolas, Menlo, monospace; color: var(--md-code-fg-color, #36464e); background: var(--md-code-bg-color, #f5f5f5); border-radius: 4px; }"
+    },
+    {
+      "name": "Hint and reference-solution folds",
+      "kind": "custom",
+      "refersTo": "fold-reference-solution",
+      "description": "Closed details boxes: Hint Teal for hints and Solution Green for the one reference solution per skeleton; the chevron turns a quarter turn when a fold opens.",
+      "html": "<div class='ds-folds'><details class='ds-fold ds-fold--hint'><summary><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4'/></svg>Hint: the shape of grouped options<svg class='ds-fold__chevron' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m9 18 6-6-6-6'/></svg></summary><p>Each option is a dictionary keyed by role: <code>permissions={\"on_request\": ...}</code>.</p></details><details class='ds-fold ds-fold--solution'><summary><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M20 6 9 17l-5-5'/></svg>Reference solution<svg class='ds-fold__chevron' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m9 18 6-6-6-6'/></svg></summary><p>One titled <code>starter.py</code> block, with the build-map labels highlighted.</p></details></div>",
+      "css": ".ds-folds { display: grid; gap: 16px; max-width: 560px; font: 400 12.8px/1.8 Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; letter-spacing: -0.01em; color: var(--md-default-fg-color, #000000de); } .ds-fold { display: flow-root; padding: 0 16px; border-radius: 8px; } .ds-fold--hint { background: #00bfa51a; } .ds-fold--solution { background: #00c8531a; } .ds-fold summary { position: relative; display: block; margin: 12px 0; padding: 0 32px; font-weight: 700; cursor: pointer; list-style: none; border-radius: 2px; } .ds-fold summary::-webkit-details-marker { display: none; } .ds-fold summary svg { position: absolute; top: 0.125em; width: 20px; height: 20px; } .ds-fold summary svg:first-child { left: 0; } .ds-fold__chevron { right: 0; transition: transform 0.25s; } .ds-fold--hint summary svg { color: #00bfa5; } .ds-fold--solution summary svg { color: #00c853; } .ds-fold[open] > summary { margin-bottom: 12.8px; } .ds-fold[open] .ds-fold__chevron { transform: rotate(90deg); } .ds-fold summary:focus-visible { outline: 2px solid var(--md-accent-fg-color, #526cfe); outline-offset: 4px; } .ds-fold p { margin: 0 0 12px; } .ds-fold code { padding: 0.2em 0.4em; font: 0.8533em 'JetBrains Mono', SFMono-Regular, Consolas, Menlo, monospace; color: var(--md-code-fg-color, #36464e); background: var(--md-code-bg-color, #f5f5f5); border-radius: 4px; }"
+    },
+    {
+      "name": "Contract table",
+      "kind": "custom",
+      "refersTo": "table",
+      "description": "Two columns under an empty header row: the part on the left, the requirement on the right. Paper ground, Table Rule frame and rules, 2 px corners, a faint wash on row hover.",
+      "html": "<table class='ds-table'><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Returns</td><td><code>await client.create_session(...)</code> with the eight options above</td></tr><tr><td><code>mcp</code></td><td>One server named <code>playwright</code>: <code>run.mcp_server()</code></td></tr><tr><td><code>execution</code></td><td>A <code>limits</code> entry with <code>max_ai_credits</code> set to <code>run.max_ai_credits</code></td></tr></tbody></table>",
+      "css": ".ds-table { display: inline-block; max-width: 100%; overflow: auto; border-spacing: 0; font: 400 12.8px/1.8 Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; letter-spacing: -0.01em; color: var(--md-default-fg-color, #000000de); background: var(--md-default-bg-color, #fff); border: 1px solid var(--md-typeset-table-color, #0000001f); border-radius: 2px; } .ds-table th { min-width: 100px; padding: 12px 16px; font-weight: 700; text-align: left; vertical-align: top; } .ds-table td { padding: 12px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--md-typeset-table-color, #0000001f); } .ds-table tbody tr { transition: background-color 125ms; } .ds-table tbody tr:hover { background-color: #00000009; } .ds-table code { padding: 0.2em 0.4em; font: 0.8533em 'JetBrains Mono', SFMono-Regular, Consolas, Menlo, monospace; color: var(--md-code-fg-color, #36464e); background: var(--md-code-bg-color, #f5f5f5); border-radius: 4px; }"
+    },
+    {
+      "name": "Sidebar navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "An expanded section with keyed labels, 8 px corners and a Hairline wash on hover. The current page (Signal Indigo on its 10% wash, 3.8:1) is inherited from the theme and is not a pattern to reuse.",
+      "html": "<nav class='ds-nav' aria-label='Build your watcher'><p class='ds-nav__section'>Build your watcher</p><ul><li><a class='ds-nav__link' href='#'>02 - Expose tools, not a workflow</a></li><li><a class='ds-nav__link ds-nav__link--active' href='#' aria-current='page'>03 - Connect the SDK session</a></li><li><a class='ds-nav__link' href='#'>04 - Observe the complete loop</a></li></ul></nav>",
+      "css": ".ds-nav { width: 242px; font: 400 14px/1.3 Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; color: var(--md-default-fg-color, #000000de); } .ds-nav__section { margin: 0 4px 4px; padding: 7px 16px; font-weight: 700; } .ds-nav ul { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; } .ds-nav__link { display: block; margin: 0 4px; padding: 7px 16px; color: inherit; text-decoration: none; border-radius: 8px; transition: color 0.25s, background-color 0.25s; } .ds-nav__link:hover { background-color: var(--md-default-fg-color--lightest, #0000000d); } .ds-nav__link:focus-visible { outline: 2px solid var(--md-accent-fg-color, #526cfe); outline-offset: 0; } .ds-nav__link--active, .ds-nav__link--active:hover { font-weight: 500; color: var(--md-accent-fg-color, #526cfe); background: var(--md-accent-fg-color--transparent, #526cfe1a); }"
+    },
+    {
+      "name": "Top tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "The section tabs under the header: 14 px Ink at 70% opacity and full on hover; the current tab is weight 500 over a 1 px Ink rule. Hidden below 1220 px.",
+      "html": "<nav class='ds-tabs' aria-label='Tabs'><ul><li><a href='#'>Welcome</a></li><li><a href='#'>Getting ready</a></li><li class='ds-tabs__item--active'><a href='#' aria-current='page'>Build your watcher</a></li><li><a href='#'>Go further</a></li><li><a href='#'>Reference</a></li></ul></nav>",
+      "css": ".ds-tabs { font: 400 14px/1.3 Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; color: var(--md-default-fg-color, #000000de); box-shadow: 0 -1px 0 inset var(--md-default-fg-color--lightest, #0000000d); } .ds-tabs ul { display: flex; margin: 0; padding: 0 8px; overflow: auto; white-space: nowrap; list-style: none; } .ds-tabs li { height: 48px; padding: 0 12px; } .ds-tabs a { display: flex; margin-top: 16px; color: inherit; text-decoration: none; opacity: 0.7; outline-offset: 4px; transition: opacity 0.25s; } .ds-tabs a:hover { opacity: 1; } .ds-tabs a:focus-visible { opacity: 1; outline: 2px solid var(--md-accent-fg-color, #526cfe); } .ds-tabs__item--active { font-weight: 500; border-bottom: 1px solid var(--md-default-fg-color, #000000de); } .ds-tabs__item--active a { opacity: 1; }"
+    },
+    {
+      "name": "Language switcher",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "The header button with the Lucide languages icon; hover or focus opens a white menu with English and 中文, and the switch keeps the reader on the same page.",
+      "html": "<div class='ds-lang'><button class='ds-lang__button' type='button' aria-label='Select language'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6'/></svg></button><ul class='ds-lang__menu'><li><a href='#' hreflang='en'>English</a></li><li><a href='#' hreflang='zh' lang='zh'>中文</a></li></ul></div>",
+      "css": ".ds-lang { position: relative; display: inline-block; min-height: 140px; font-family: Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; color: var(--md-default-fg-color, #000000de); } .ds-lang__button { display: block; margin: 4px; padding: 8px; border: 0; background: none; color: inherit; cursor: pointer; transition: opacity 0.25s; } .ds-lang__button svg { display: block; width: 20px; height: 20px; } .ds-lang__button:hover { opacity: 0.7; } .ds-lang__button:focus-visible { outline: 2px solid var(--md-accent-fg-color, #526cfe); } .ds-lang__menu { position: absolute; top: 44px; left: 0; min-width: 120px; margin: 0; padding: 0; list-style: none; font-size: 16px; background: var(--md-default-bg-color, #fff); border-radius: 8px; box-shadow: var(--md-shadow-z2, 0 4px 10px #0000001a, 0 0 1px #00000040); opacity: 0; pointer-events: none; transform: translateY(6px); transition: opacity 0.25s, transform 0.25s cubic-bezier(0.1, 0.7, 0.1, 1); } .ds-lang:hover .ds-lang__menu, .ds-lang:focus-within .ds-lang__menu { opacity: 1; pointer-events: auto; transform: none; } .ds-lang__menu a { display: block; padding: 0 24px 0 12px; line-height: 36px; color: inherit; text-decoration: none; transition: color 0.25s, background-color 0.25s; } .ds-lang__menu a:hover { color: var(--md-accent-fg-color, #526cfe); } .ds-lang__menu a:focus-visible { outline: none; color: var(--md-accent-fg-color, #526cfe); background: var(--md-default-fg-color--lightest, #0000000d); }"
+    },
+    {
+      "name": "Search button",
+      "kind": "input",
+      "refersTo": "search-button",
+      "description": "The header search pill on a Hairline ground with a keyboard hint; it darkens on hover and opens the theme's search, which highlights matched terms on the opened page.",
+      "html": "<button class='ds-search' type='button'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='m21 21-4.34-4.34'/><circle cx='11' cy='11' r='8'/></svg>Search<kbd>Ctrl+K</kbd></button>",
+      "css": ".ds-search { position: relative; width: 178px; height: 32px; padding: 0 44px 0 38px; text-align: left; font: 400 14px/32px Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; color: var(--md-default-fg-color, #000000de); background: var(--md-default-fg-color--lightest, #0000000d); border: 0; border-radius: 8px; cursor: pointer; transition: background-color 0.4s, color 0.4s; } .ds-search svg { position: absolute; left: 10px; top: 6px; width: 20px; height: 20px; } .ds-search kbd { position: absolute; right: 12px; top: 7px; padding: 2px 4px; font: 400 12px/1.2 Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; background: var(--md-default-bg-color--light, #ffffffb3); border-radius: 4px; } .ds-search:hover { background: var(--md-default-fg-color--lighter, #00000052); } .ds-search:focus-visible { background: var(--md-default-fg-color--lighter, #00000052); outline: 2px solid var(--md-accent-fg-color, #526cfe); outline-offset: 2px; }"
+    },
+    {
+      "name": "Back to top",
+      "kind": "button",
+      "refersTo": "back-to-top",
+      "description": "The floating pill from navigation.top: Paper Veil over an 8 px blur, a Muted Ink label and the Floating shadow. On hover it turns Signal Indigo with white text, a 4.3:1 pair inherited from the theme.",
+      "html": "<button class='ds-top' type='button'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='10'/><path d='m16 12-4-4-4 4M12 16V8'/></svg>Back to top</button>",
+      "css": ".ds-top { display: inline-flex; gap: 8px; align-items: center; padding: 10px 18px 10px 14px; font: 400 14px/1.3 Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; color: var(--md-default-fg-color--light, #0000008c); background: var(--md-default-bg-color--light, #ffffffb3); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 0; border-radius: 32px; box-shadow: var(--md-shadow-z2, 0 4px 10px #0000001a, 0 0 1px #00000040); cursor: pointer; transition: color 125ms, background-color 125ms; } .ds-top svg { width: 18px; height: 18px; } .ds-top:hover, .ds-top:focus-visible { color: var(--md-accent-bg-color, #fff); background: var(--md-accent-fg-color, #526cfe); outline: none; }"
+    },
+    {
+      "name": "Build map",
+      "kind": "custom",
+      "refersTo": "build-map-frame",
+      "description": "The signature capture: a light terminal frame with Theme Indigo outlines and numbered badges around the lines a lesson produces, followed by its legend. The lines come from the recorded lesson 03 run.",
+      "html": "<figure class='ds-map'><div class='ds-map__terminal'><div class='ds-map__bar'><span>bash</span><span>/workspaces/ghcp-sdk-workshop</span></div><div class='ds-map__screen'><div class='ds-map__row ds-map__cmd'><span class='ds-map__prompt'>$ </span>python starter.py http://127.0.0.1:8000/</div><div class='ds-map__mark'><span class='ds-map__badge'>1</span><div class='ds-map__row'>[tool] playwright-browser_navigate</div><div class='ds-map__row'>[blocked] playwright-browser_take_screenshot: Save only after.png with fullPage=true, type=png, and scale=css.</div><div class='ds-map__row'>[tool] playwright-browser_take_screenshot</div></div><div class='ds-map__row'>[blocked] view: Only the assigned before.png and after.png may be viewed.</div><div class='ds-map__row'>[blocked] finish_run: Successfully view the current after.png before finishing.</div><div class='ds-map__mark'><span class='ds-map__badge'>2</span><div class='ds-map__row'>[tool] view after.png</div></div><div class='ds-map__mark'><span class='ds-map__badge'>3</span><div class='ds-map__row'>[tool] finish_run</div></div><div class='ds-map__mark'><span class='ds-map__badge'>4</span><div class='ds-map__row'>AI credits: 2.18 this run (cap 30)</div></div><div class='ds-map__row'>Outcome: baseline</div></div></div><ul class='ds-map__legend'><li>❶ <strong>Browser steps</strong>: Playwright MCP tools from the server that <code>mcp</code> starts.</li><li>❷ <strong><code>view after.png</code></strong>: the built-in tool, allowed through <code>tools</code>, shows the model the new screenshot.</li><li>❸ <strong><code>finish_run</code></strong>: your app's tool, defined through <code>tools</code>. A successful call ends the turn.</li><li>❹ <strong>AI credits</strong>: what this run used, against the cap from <code>execution</code>.</li></ul></figure>",
+      "css": ".ds-map { max-width: 640px; margin: 0; } .ds-map__terminal { overflow: hidden; font: 400 14px/1.6 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace; color: #1f2328; background: #ffffff; border: 1px solid #d0d7de; border-radius: 10px; } .ds-map__bar { display: flex; justify-content: space-between; padding: 7px 16px; font-size: 12px; color: #57606a; background: #f6f8fa; border-bottom: 1px solid #d0d7de; } .ds-map__screen { padding: 14px 18px 16px 64px; } .ds-map__cmd { font-weight: 700; } .ds-map__prompt { margin-left: -1.6ch; font-weight: 400; color: #57606a; } .ds-map__mark { position: relative; width: fit-content; max-width: 100%; margin: 12px 0 12px -7px; padding: 4px; border: 3px solid #4051b5; border-radius: 14px; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85); } .ds-map__badge { position: absolute; left: -44px; top: -3px; width: 30px; height: 30px; font: 700 16px/30px system-ui, -apple-system, sans-serif; text-align: center; color: #ffffff; background: #4051b5; border-radius: 50%; box-shadow: 0 0 0 3px #ffffff; } .ds-map__legend { margin: 16px 0 0; padding-left: 20px; font: 400 15px/1.8 Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; letter-spacing: -0.01em; color: var(--md-default-fg-color, #000000de); } .ds-map__legend li { margin-bottom: 7.5px; } .ds-map__legend code { padding: 0.2em 0.4em; font: 0.8533em 'JetBrains Mono', SFMono-Regular, Consolas, Menlo, monospace; color: var(--md-code-fg-color, #36464e); background: var(--md-code-bg-color, #f5f5f5); border-radius: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Annotated Run",
+    "overview": "The page is Zensical's modern theme exactly as it ships. Neither config sets a palette, a font, a template directory, extra CSS or extra JavaScript, and a test fails if one appears. Everything around the content belongs to the theme: white paper, 87% black Inter, underlined indigo links, tinted callouts, gray titled code blocks, tabs across the top, and a blurred sticky header with search and a language switcher. This project authors none of it.\n\nThe identity lives in what the guide puts on that page. Each lesson shows a real run, recorded in a Codespace and rendered as a light terminal capture, with indigo outlines numbered ❶ to ❹ around the lines the learner's code produces. The same numbers label the highlighted lines in the reference solution, so every trace line points back to the option that caused it. Diagrams made with MAI-Image-2.7 explain the loop and say they are generated; captures prove that it ran.\n\nDensity is a technical manual's: one reading column, 15 px text on a 27 px line, short paragraphs, tables for contracts and options, folds for hints and answers. The guide rejects the README wall of steps and code dumps with no evidence of what the agent did. English and Simplified Chinese are the same site twice, with the same code, media and anchors.",
+    "keyCharacteristics": [
+      "Native Zensical modern theme, untouched, enforced by a test in both languages.",
+      "One indigo: captures and diagrams borrow the theme's primary (#4051b5).",
+      "Real evidence only: terminal lines, reports and screenshots from recorded runs.",
+      "A fixed lesson anatomy: why-callout, build map and legend, contract table, skeleton, folded solution, run check, catch up, try one.",
+      "Two languages as sibling sites with identical code blocks, images, links and heading anchors.",
+      "Plain, direct sentences with no em dash, en dash or arrow."
+    ],
+    "rules": [
+      { "name": "The Untouched Theme Rule", "body": "Neither config sets `palette`, `font` or `custom_dir`, and neither adds `extra_css` or `extra_javascript`; `test_guide_uses_native_zensical_styling_in_both_languages` fails if one appears. A color here changes only when Zensical changes it.", "section": "colors" },
+      { "name": "The One Indigo Rule", "body": "The project authors one color, and it is the theme's own primary. Theme Indigo (#4051b5) draws every build-map outline and badge, and every diagram prompt names it as the single accent, so the page, the captures and the diagrams share one indigo.", "section": "colors" },
+      { "name": "The State Accent Rule", "body": "Signal Indigo marks hover, focus and the current page, and nothing else. Resting text in content, captures and diagrams never uses it.", "section": "colors" },
+      { "name": "The Default Pairing Rule", "body": "Inter for reading and JetBrains Mono for code, both supplied by the theme. No config or page names a font.", "section": "typography" },
+      { "name": "The No Dash Rule", "body": "The README, both configs and every page in both languages are free of the em dash, the en dash and the arrow (U+2014, U+2013, U+2192); `test_published_text_has_no_dashes_or_arrows` enforces it. A spaced hyphen separates a number from a name (\"03 - Connect the SDK session\"), a middle dot separates inline links, and a colon ends a lead-in.", "section": "typography" },
+      { "name": "The Same Page Rule", "body": "English and Chinese build as sibling sites (`/en/` and `/zh/`) with the same navigation order, the same routes and the same heading anchors, so the header's language switcher lands on the same page and section. Every Chinese heading ends with its English anchor, as in `## 构建 { #build }`.", "section": "layout" },
+      { "name": "The Declared Width Rule", "body": "Each raster declares the width it is shown at, and its pixels follow from it: build maps at exactly twice the declared width (tested), diagrams at 2048 by 1152 for a 960 by 540 slot.", "section": "layout" },
+      { "name": "The Flat Content Rule", "body": "Content never casts a shadow; only the theme's floating controls do.", "section": "elevation" },
+      { "name": "The Matching Numbers Rule", "body": "One number, three places: the outline in the capture, the legend line, and the labelled code band. `test_build_maps_connect_each_outline_to_marked_code` fails when any of the three is missing.", "section": "components" },
+      { "name": "The Folded Answer Rule", "body": "Every skeleton has exactly one folded Reference solution, in both languages; the answer is never open on the page.", "section": "components" },
+      { "name": "The Recorded Evidence Rule", "body": "Terminal lines, reports, screenshots and credits come from recorded runs; diagrams explain and say they are generated.", "section": "components" }
+    ],
+    "dos": [
+      "Do keep both configs on the theme's defaults, with `theme` and `markdown_extensions` identical apart from `language`.",
+      "Do open every exercise and step with a `question` callout titled as a \"Why ...?\" question.",
+      "Do give each build-map number all three places: the outline, the legend line and a `# ❶` label above a highlighted band.",
+      "Do render captures from recorded runs with `tests/workshop_media.mjs`: lossless WebP at twice the declared width, under 512 KiB, marks in Theme Indigo.",
+      "Do caption every generated diagram \"MAI-generated diagram.\" with a full-size link, end its prompt with the shared style block, and record its prompts, revisions and OCR audit in `provenance.json` and `text-audit.json`.",
+      "Do write alt text that names what each image shows, numbered outlines included, and give every animation a still poster for reduced motion.",
+      "Do repeat every English code block in Chinese exactly, translating only \"Your turn: \" (动手：) and \" (excerpt)\" (（节选）), and keep the same images, links and admonition kinds.",
+      "Do end every Chinese heading with its English anchor, as in `{ #build }`.",
+      "Do write plain, direct sentences without AI-writing tells."
+    ],
+    "donts": [
+      "Don't add CSS, JavaScript, fonts or a palette to fix an inherited value such as the 3.8:1 active sidebar link or the 97 to 100 character line; record it instead.",
+      "Don't use an em dash, an en dash or an arrow (U+2014, U+2013, U+2192) in the README, the configs or any page.",
+      "Don't show invented output, credits or claims; every terminal line, report and screenshot comes from a recorded run.",
+      "Don't draw an outline without its legend line and labelled code, or highlight code that no build-map number explains.",
+      "Don't use Signal Indigo for resting text in content, captures or diagrams.",
+      "Don't present a generated diagram as a screenshot or as evidence of a run.",
+      "Don't give the Chinese site its own media: `docs/zh/assets` links to `../en/assets`, and the build copies it into `site/zh/assets`."
+    ]
+  }
+}
