@@ -1,0 +1,6 @@
+# 2026-12-01 04:39:16 UTC, Codespace watcher-guide-captures-4q74vp76pxxwhq7p, Debian GNU/Linux 12 (bookworm), x86_64
+# head: aed8451 Update to Microsoft Copilot SDK 2.0.4 plus transferred starter.py, watch.py, checkpoints/
+# microsoft-copilot-sdk 2.0.4, @playwright/mcp 0.0.86
+# variables set (values never printed): GITHUB_TOKEN=yes GH_TOKEN=no COPILOT_GITHUB_TOKEN=no
+# Go further D recordings (d1-sandbox, d2-no-sandbox): 2026-12-01 05:23:49 UTC, Debian GNU/Linux 12 (bookworm), kernel 6.8.0-1070-azure, x86_64
+# Codespace watcher-sandbox-check, dev container securityOpt: seccomp=unconfined, apparmor=unconfined, systempaths=unconfined; bubblewrap 0.8.0

@@ -1,0 +1,32 @@
+"""Your watcher: complete lessons 01 to 03 of the workshop guide.
+
+watch.py is the working reference; workshop_support.py provides storage and guards.
+Behind? `python checkpoints/restore.py 02` copies a lesson's finished file over this one.
+"""
+
+from copilot import CopilotClient, CopilotSession, ToolSet
+
+from watch import SYSTEM_RULES, main
+from workshop_support import MCP_TOOLS, RunContext, ToolGuard
+
+TASK = (
+    "Check this URL for meaningful changes since the previous run. Capture and compare "
+    "screenshots, ignoring tiny rendering noise. Save a Markdown report with screenshots "
+    "only if something changed."
+)
+
+
+def allowed_tools() -> ToolSet:
+    # Lesson 2: replace this function with your tool allow-list.
+    raise NotImplementedError("Lesson 2: complete allowed_tools().")
+
+
+async def build_session(
+    client: CopilotClient, run: RunContext, guard: ToolGuard, model: str
+) -> CopilotSession:
+    # Lesson 3: replace this function with your session.
+    raise NotImplementedError("Lesson 3: complete build_session().")
+
+
+if __name__ == "__main__":
+    main(session_factory=build_session, task=TASK)

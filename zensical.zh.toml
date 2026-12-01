@@ -1,0 +1,64 @@
+[project]
+site_name = "网页监视器工作坊"
+site_url = "https://jeffrey-groneberg.github.io/ghcp-sdk-workshop/zh/"
+site_description = "用 Python 和 Microsoft Copilot SDK 2.0（原 GitHub Copilot SDK）、Playwright MCP 及内置的 view 工具，构建一个自主网页监视器。"
+repo_url = "https://github.com/jeffrey-groneberg/ghcp-sdk-workshop"
+repo_name = "jeffrey-groneberg/ghcp-sdk-workshop"
+docs_dir = "docs/zh"
+site_dir = "site/zh"
+nav = [
+  { "欢迎" = "index.md" },
+  { "准备工作" = "getting-ready.md" },
+  { "本地设置" = "local-setup.md" },
+  { "构建你的监视器" = [
+    { "00 - 认识监视器" = "lessons/00-meet-the-watcher.md" },
+    { "01 - 给智能体一个目标" = "lessons/01-give-a-goal.md" },
+    { "02 - 提供工具，而不是工作流" = "lessons/02-expose-tools.md" },
+    { "03 - 连接 SDK 会话" = "lessons/03-connect-the-session.md" },
+    { "04 - 观察完整的循环" = "lessons/04-observe-the-loop.md" },
+    { "05 - 修改文字和图片" = "lessons/05-change-the-page.md" },
+    { "06 - 回顾边界" = "lessons/06-review-the-boundaries.md" },
+  ] },
+  { "进阶" = [
+    { "A - 记住之前的运行" = "extensions/a-remember-earlier-runs.md" },
+    { "B - 把运行时移出你的进程" = "extensions/b-move-the-runtime.md" },
+    { "C - 比较模型" = "extensions/c-compare-models.md" },
+    { "D - 用沙箱限制智能体的命令" = "extensions/d-sandbox-commands.md" },
+  ] },
+  { "参考" = "reference.md" },
+]
+
+[project.theme]
+language = "zh"
+features = [
+  "navigation.tabs",
+  "navigation.sections",
+  "navigation.expand",
+  "navigation.path",
+  "navigation.footer",
+  "navigation.top",
+  "toc.follow",
+  "search.highlight",
+  "content.code.copy",
+]
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true
+
+[project.extra]
+generator = false
+alternate = [
+  { name = "English", link = "/ghcp-sdk-workshop/en/", lang = "en" },
+  { name = "中文", link = "/ghcp-sdk-workshop/zh/", lang = "zh" },
+]

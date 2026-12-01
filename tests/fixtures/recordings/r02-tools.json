@@ -1,0 +1,32 @@
+{
+ "name": "r02-tools",
+ "command": "python -c \"from starter import allowed_tools; print(*allowed_tools().to_list(), sep='\\n')\"",
+ "exit": 0,
+ "duration": 2.832,
+ "lines": [
+  [
+   2.664,
+   "builtin:view"
+  ],
+  [
+   2.664,
+   "custom:finish_run"
+  ],
+  [
+   2.664,
+   "mcp:playwright-browser_navigate"
+  ],
+  [
+   2.664,
+   "mcp:playwright-browser_snapshot"
+  ],
+  [
+   2.664,
+   "mcp:playwright-browser_wait_for"
+  ],
+  [
+   2.664,
+   "mcp:playwright-browser_take_screenshot"
+  ]
+ ]
+}

@@ -1,0 +1,9 @@
+A diagram comparing two ways to host a runtime, as two side-by-side panels with a thin gray vertical divider between them.
+
+Left panel, heading at the top: "In process (default)". Below it, one large rounded box labeled "Python process". Inside it, two smaller rounded boxes stacked vertically: "Your code" on top and "SDK runtime" below, joined by a short indigo two-way arrow.
+
+Right panel, heading at the top: "Child process (stdio)". Below it, on the left, a rounded box labeled "Python process" containing one smaller rounded box "Your code". On the right, a separate rounded box labeled "copilot-runtime" containing one smaller rounded box "SDK runtime". A thick indigo two-way arrow labeled "stdio" connects the two boxes.
+
+The labels "Python process", "Your code", and "SDK runtime" appear once in each panel.
+
+Style: a clean, flat, modern technical diagram on a pure white background, landscape 16:9. Simple rounded rectangles with thin dark-navy outlines and very light gray-blue fills. One indigo accent color (#4051b5) for the main arrows and highlights; neutral grays for secondary elements. Large, crisp, perfectly spelled sans-serif labels in dark navy, each label exactly as written in quotes and each appearing only once unless stated. Generous spacing, aligned elements, nothing cramped or overlapping. No title, no logos, no people, no code, no extra words, no watermark, and no decorative icons beyond those described.

@@ -1,0 +1,66 @@
+{
+  "capture": "Chromium renders of real runs recorded in a Codespace; outlines added in the capture",
+  "recordings": "tests/fixtures/recordings",
+  "model_calls": "none while rendering; the recorded runs used claude-haiku-4.5",
+  "build_maps": [
+    {
+      "file": "00-build-map.webp",
+      "marks": 3,
+      "width": 1080
+    },
+    {
+      "file": "01-build-map.webp",
+      "marks": 2,
+      "width": 940
+    },
+    {
+      "file": "02-build-map.webp",
+      "marks": 3,
+      "width": 940
+    },
+    {
+      "file": "03-build-map.webp",
+      "marks": 4,
+      "width": 940
+    },
+    {
+      "file": "04-build-map.webp",
+      "marks": 4,
+      "width": 940
+    },
+    {
+      "file": "05-build-map.webp",
+      "marks": 3,
+      "width": 900
+    },
+    {
+      "file": "A-build-map.webp",
+      "marks": 2,
+      "width": 940
+    },
+    {
+      "file": "D-build-map.webp",
+      "marks": 3,
+      "width": 940
+    }
+  ],
+  "images": [
+    {
+      "file": "05-image-change.webp",
+      "width": 1060
+    },
+    {
+      "file": "D-no-sandbox.webp",
+      "width": 940
+    }
+  ],
+  "animation": {
+    "file": "walkthrough.gif",
+    "width": 880,
+    "height": 620,
+    "frames": 18,
+    "duration_seconds": 27.15,
+    "bytes": 712483,
+    "poster": "walkthrough-poster.webp"
+  }
+}

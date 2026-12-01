@@ -1,0 +1,13 @@
+A diagram of an AI agent loop, read from left to right.
+
+On the left, a rounded box labeled "Your code". A thick indigo arrow goes from "Your code" to the right and is labeled "send_and_wait" above the arrow.
+
+In the center, a larger rounded box labeled "SDK runtime" with a smaller second line "in your process" under it.
+
+On the upper right, a rounded box labeled "Model". Two curved indigo arrows form a loop between "SDK runtime" and "Model": one arrow from the runtime to the model and one arrow back.
+
+On the lower right, a rounded group box labeled "Tools" containing three small rounded boxes in one column: "Playwright MCP", "view", and "finish_run". Two curved indigo arrows form a second loop between "SDK runtime" and the "Tools" group: one arrow to the tools and one arrow back.
+
+Below "Your code", a simple document icon labeled "report.md", with a short gray arrow from "Your code" down to it.
+
+Style: a clean, flat, modern technical diagram on a pure white background, landscape 16:9. Simple rounded rectangles with thin dark-navy outlines and very light gray-blue fills. One indigo accent color (#4051b5) for the main arrows and highlights; neutral grays for secondary elements. Large, crisp, perfectly spelled sans-serif labels in dark navy, each label exactly as written in quotes and each appearing only once unless stated. Generous spacing, aligned elements, nothing cramped or overlapping. No title, no logos, no people, no code, no extra words, no watermark, and no decorative icons beyond those described.

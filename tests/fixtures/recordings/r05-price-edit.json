@@ -1,0 +1,7 @@
+{
+ "name": "r05-price-edit",
+ "command": "sed -i 's|$19 / month|$29 / month|' demo/index.html",
+ "exit": 0,
+ "duration": 0.003,
+ "lines": []
+}

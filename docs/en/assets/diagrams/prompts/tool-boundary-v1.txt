@@ -1,0 +1,11 @@
+A diagram of a tool allow-list as a boundary.
+
+A large rounded rectangle with a thick indigo outline fills the left two thirds. Its label, at the top left inside the rectangle, is "Allow-list".
+
+Inside the rectangle, on the left, a light group box labeled "Playwright MCP" containing four small rounded chips in a 2-by-2 grid: "navigate", "snapshot", "wait", and "screenshot". To the right of that group, inside the big rectangle, two more rounded chips stacked vertically: "view" and "finish_run".
+
+On the indigo outline of the big rectangle, at its right edge, a small shield icon with the label "Guard" next to it.
+
+Outside the rectangle, on the far right, three gray rounded chips stacked vertically, each crossed out with one diagonal gray line: "shell", "file edits", and "other URLs".
+
+Style: a clean, flat, modern technical diagram on a pure white background, landscape 16:9. Simple rounded rectangles with thin dark-navy outlines and very light gray-blue fills. One indigo accent color (#4051b5) for the main arrows and highlights; neutral grays for secondary elements. Large, crisp, perfectly spelled sans-serif labels in dark navy, each label exactly as written in quotes and each appearing only once unless stated. Generous spacing, aligned elements, nothing cramped or overlapping. No title, no logos, no people, no code, no extra words, no watermark, and no decorative icons beyond those described.

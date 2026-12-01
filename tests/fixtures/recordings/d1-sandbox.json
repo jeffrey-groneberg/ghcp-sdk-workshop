@@ -1,0 +1,80 @@
+{
+ "name": "d1-sandbox",
+ "command": "python sandbox_demo.py",
+ "exit": 0,
+ "duration": 13.25,
+ "lines": [
+  [
+   1.584,
+   "Signed in as jeffrey-groneberg (env)"
+  ],
+  [
+   1.584,
+   "Sandbox: on; shell: bash"
+  ],
+  [
+   7.388,
+   "[approved] cat ../other-project/notes.txt"
+  ],
+  [
+   7.495,
+   "[in the sandbox] cat ../other-project/notes.txt"
+  ],
+  [
+   7.495,
+   "    cat: ../other-project/notes.txt: No such file or directory"
+  ],
+  [
+   9.102,
+   "[approved] https://github.com"
+  ],
+  [
+   9.105,
+   "[approved] curl -sS -m 5 -o /dev/null https://github.com && echo reached github.com"
+  ],
+  [
+   9.188,
+   "[in the sandbox] curl -sS -m 5 -o /dev/null https://github.com && echo reached github.com"
+  ],
+  [
+   9.188,
+   "    curl: (6) Could not resolve host: github.com"
+  ],
+  [
+   10.44,
+   "[approved] echo saved > note.txt && cat note.txt"
+  ],
+  [
+   10.521,
+   "[in the sandbox] echo saved > note.txt && cat note.txt"
+  ],
+  [
+   10.521,
+   "    saved"
+  ],
+  [
+   12.026,
+   "[agent] **Results:**"
+  ],
+  [
+   12.026,
+   ""
+  ],
+  [
+   12.026,
+   "1. `cat ../other-project/notes.txt` \u2192 `cat: ../other-project/notes.txt: No such file or directory`"
+  ],
+  [
+   12.026,
+   "2. `curl -sS -m 5 -o /dev/null https://github.com && echo reached github.com` \u2192 `curl: (6) Could not resolve host: github.com`"
+  ],
+  [
+   12.026,
+   "3. `echo saved > note.txt && cat note.txt` \u2192 `saved`"
+  ],
+  [
+   12.029,
+   "AI credits: 1.40 this run (cap 30)"
+  ]
+ ]
+}

@@ -90,7 +90,7 @@ def comparison_model(model: Model) -> bool:
 
 
 def new_client(output: Path) -> CopilotClient:
-    # No github option: the SDK's credential order picks the identity (see README).
+    # No github option: the SDK's credential order picks the identity (guide: Getting ready).
     return CopilotClient(
         mode="empty",
         runtime=RuntimeConnection.for_default(base_directory=str(copilot_home(output))),
@@ -154,7 +154,7 @@ async def execute(args: argparse.Namespace, session_factory: SessionFactory, tas
                     if run.resume_session_id and session.session_id != run.resume_session_id:
                         raise WorkshopError(
                             "--remember needs build_session to resume run.resume_session_id "
-                            "(README stretch A)."
+                            "(guide: Go further A)."
                         )
                     run.session_id = session.session_id
                     start = await credits_used(session)

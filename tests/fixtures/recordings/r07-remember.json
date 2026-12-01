@@ -1,0 +1,48 @@
+{
+ "name": "r07-remember",
+ "command": "python starter.py http://127.0.0.1:8000/ --remember",
+ "exit": 0,
+ "duration": 19.383,
+ "lines": [
+  [
+   1.617,
+   "Signed in as jeffrey-groneberg (env)"
+  ],
+  [
+   8.81,
+   "[tool] playwright-browser_navigate"
+  ],
+  [
+   12.725,
+   "[tool] playwright-browser_take_screenshot"
+  ],
+  [
+   12.726,
+   "[tool] view before.png"
+  ],
+  [
+   15.91,
+   "[tool] view after.png"
+  ],
+  [
+   18.173,
+   "[tool] finish_run"
+  ],
+  [
+   18.196,
+   "AI credits: 2.10 this run, 4.21 in this session (cap 30)"
+  ],
+  [
+   18.197,
+   "Session journal: /workspaces/ghcp-sdk-workshop/.webwatch/copilot-home/session-state/8e56d9cf-6000-4693-a66b-bcb195ae1877/events.jsonl"
+  ],
+  [
+   19.249,
+   "Outcome: unchanged"
+  ],
+  [
+   19.249,
+   "Artifacts: /workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/a28910c5b33047c7b145c6aefb969fa9"
+  ]
+ ]
+}

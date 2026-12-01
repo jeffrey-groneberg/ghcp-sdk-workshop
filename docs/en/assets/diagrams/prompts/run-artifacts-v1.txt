@@ -1,0 +1,11 @@
+A diagram of how a decision becomes files, read from left to right.
+
+On the left, a rounded card labeled "finish_run" at its top. Inside the card, three short rows: "status", "summary", and "changes".
+
+A thick indigo arrow goes right to a rounded box labeled "Your code".
+
+Another thick indigo arrow goes right to a large open folder outline labeled "run folder". Inside the folder, five small file icons in one neat column, each labeled with its file name: "before.png", "after.png", "report.md", "outcome.json", and "snapshot.json".
+
+On the far right, a final thick indigo arrow labeled "then" goes from the folder to one file icon labeled "latest.json", with a small indigo tag below it reading "new baseline".
+
+Style: a clean, flat, modern technical diagram on a pure white background, landscape 16:9. Simple rounded rectangles with thin dark-navy outlines and very light gray-blue fills. One indigo accent color (#4051b5) for the main arrows and highlights; neutral grays for secondary elements. Large, crisp, perfectly spelled sans-serif labels in dark navy, each label exactly as written in quotes and each appearing only once unless stated. Generous spacing, aligned elements, nothing cramped or overlapping. No title, no logos, no people, no code, no extra words, no watermark, and no decorative icons beyond those described.

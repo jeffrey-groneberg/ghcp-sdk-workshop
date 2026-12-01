@@ -1,0 +1,7 @@
+{
+ "name": "r06-color-edit",
+ "command": "sed -i 's|fill=\"#2563eb\"|fill=\"#16a34a\"|' demo/index.html",
+ "exit": 0,
+ "duration": 0.005,
+ "lines": []
+}

@@ -1,0 +1,3 @@
+Revise the layout only. Make the large indigo rectangle labeled "Allow-list" shorter, so its bottom edge sits a comfortable margin below the "Playwright MCP" group instead of leaving a large empty area, and center the whole composition vertically on the white canvas: the rectangle with its contents, the shield with the label "Guard" on the rectangle's right edge, and the three crossed-out gray chips on the right.
+
+Keep every label exactly as written and spelled: "Allow-list", "Playwright MCP", "navigate", "snapshot", "wait", "screenshot", "view", "finish_run", "Guard", "shell", "file edits", "other URLs". Keep the colors, chip shapes, the diagonal cross-out lines, the white background, and the landscape framing. Sharp, readable text. No new labels or icons.

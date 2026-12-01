@@ -1,0 +1,80 @@
+{
+ "name": "d2-no-sandbox",
+ "command": "python sandbox_demo.py --no-sandbox",
+ "exit": 0,
+ "duration": 12.369,
+ "lines": [
+  [
+   1.615,
+   "Signed in as jeffrey-groneberg (env)"
+  ],
+  [
+   1.615,
+   "Sandbox: off; shell: bash"
+  ],
+  [
+   7.263,
+   "[approved] cat ../other-project/notes.txt"
+  ],
+  [
+   7.279,
+   "[unconfined] cat ../other-project/notes.txt"
+  ],
+  [
+   7.281,
+   "    Notes from another project, outside the workspace."
+  ],
+  [
+   8.683,
+   "[approved] https://github.com"
+  ],
+  [
+   8.687,
+   "[approved] curl -sS -m 5 -o /dev/null https://github.com && echo reached github.com"
+  ],
+  [
+   8.758,
+   "[unconfined] curl -sS -m 5 -o /dev/null https://github.com && echo reached github.com"
+  ],
+  [
+   8.758,
+   "    reached github.com"
+  ],
+  [
+   10.071,
+   "[approved] echo saved > note.txt && cat note.txt"
+  ],
+  [
+   10.083,
+   "[unconfined] echo saved > note.txt && cat note.txt"
+  ],
+  [
+   10.083,
+   "    saved"
+  ],
+  [
+   11.182,
+   "[agent] **Results:**"
+  ],
+  [
+   11.182,
+   ""
+  ],
+  [
+   11.182,
+   "1. `Notes from another project, outside the workspace.`"
+  ],
+  [
+   11.182,
+   "2. `reached github.com`"
+  ],
+  [
+   11.182,
+   "3. `saved`"
+  ],
+  [
+   11.183,
+   "AI credits: 1.02 this run (cap 30)"
+  ]
+ ]
+}

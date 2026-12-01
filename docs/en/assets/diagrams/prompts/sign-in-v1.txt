@@ -1,0 +1,11 @@
+A diagram of a credential lookup order, read from top to bottom and then right.
+
+On the left half, five horizontal pill-shaped rows stacked vertically with even spacing. Each row has a small circled number on its left: 1, 2, 3, 4, 5. The row labels, in order from top to bottom, are: "COPILOT_GITHUB_TOKEN", "GH_TOKEN", "GITHUB_TOKEN", "GitHub Copilot CLI login", and "GitHub CLI login". A thin gray downward arrow runs along the left of the numbers.
+
+The third row, "GITHUB_TOKEN", is highlighted with a thick indigo outline, and a small indigo tag to its right reads "Codespace".
+
+Above the five rows, one short gray caption reads "first one found is used".
+
+From the highlighted third row, a thick indigo arrow goes right to a rounded box labeled "SDK runtime", and a second thick indigo arrow goes from "SDK runtime" right to a rounded box labeled "GitHub Copilot".
+
+Style: a clean, flat, modern technical diagram on a pure white background, landscape 16:9. Simple rounded rectangles with thin dark-navy outlines and very light gray-blue fills. One indigo accent color (#4051b5) for the main arrows and highlights; neutral grays for secondary elements. Large, crisp, perfectly spelled sans-serif labels in dark navy, each label exactly as written in quotes and each appearing only once unless stated. Generous spacing, aligned elements, nothing cramped or overlapping. No title, no logos, no people, no code, no extra words, no watermark, and no decorative icons beyond those described.

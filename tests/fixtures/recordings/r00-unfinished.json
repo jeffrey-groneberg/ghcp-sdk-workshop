@@ -1,0 +1,24 @@
+{
+ "name": "r00-unfinished",
+ "command": "python starter.py http://127.0.0.1:8000/",
+ "exit": 2,
+ "duration": 3.071,
+ "lines": [
+  [
+   2.87,
+   "usage: starter.py [-h] [--model MODEL] [--list-models] [--output OUTPUT]"
+  ],
+  [
+   2.87,
+   "                  [--timeout TIMEOUT] [--max-credits MAX_CREDITS] [--remember]"
+  ],
+  [
+   2.87,
+   "                  [url]"
+  ],
+  [
+   2.87,
+   "starter.py: error: write your TASK in starter.py first"
+  ]
+ ]
+}

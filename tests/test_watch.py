@@ -1,5 +1,4 @@
 import argparse
-import ast
 import asyncio
 import io
 import json
@@ -22,7 +21,6 @@ from pydantic import ValidationError
 import watch
 from workshop_support import (
     MCP_TOOLS,
-    ROOT,
     FinishRunParams,
     ToolGuard,
     WorkshopError,
@@ -456,26 +454,6 @@ class WatchTests(unittest.TestCase):
             "AI credits: at least 1.98 this run, 6.08 in this session (cap 30)",
         )
         self.assertEqual(watch.credits_line(None, None, 30), "AI credits: not reported (cap 30)")
-
-    def test_readme_exercises_complete_the_supplied_starter(self):
-        namespace = {"__name__": "completed_starter"}
-        exec(compile((ROOT / "starter.py").read_text(encoding="utf-8"), "starter.py", "exec"), namespace)
-        core = (ROOT / "README.md").read_text(encoding="utf-8").split("\n## Stretch exercises")[0]
-        exercises = 0
-        for block in re.findall(r"```python\n(.*?)```", core, re.DOTALL):
-            first = ast.parse(block).body[0]
-            if isinstance(first, (ast.Assign, ast.FunctionDef, ast.AsyncFunctionDef)):
-                exec(compile(block, "README exercise", "exec"), namespace)
-                exercises += 1
-        self.assertEqual(exercises, 3)
-        self.assertTrue(namespace["TASK"].strip())
-        self.assertEqual(len(namespace["allowed_tools"]()), 6)
-        with open_run(URL, self.output) as run:
-            client = SimpleNamespace(create_session=AsyncMock())
-            asyncio.run(namespace["build_session"](client, run, ToolGuard(run), "model"))
-            options = client.create_session.call_args.kwargs
-            self.assertEqual(options["tools"]["definitions"][0].name, "finish_run")
-            self.assertEqual(options["execution"]["limits"]["max_ai_credits"], run.max_ai_credits)
 
     def test_turn_and_client_cleanup_failures_preserve_state(self):
         latest = self.baseline()

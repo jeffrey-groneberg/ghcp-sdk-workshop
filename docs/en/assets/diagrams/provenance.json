@@ -1,0 +1,167 @@
+{
+ "model": "MAI-Image-2.7",
+ "deployment": "mai-image-27",
+ "reviewed_on": "2026-12-01",
+ "text_audit": "text-audit.json",
+ "delivery": "Generations at 2704x1520 and reference-image edits at 2048x1151, resized to 2048x1152 and converted to WebP at quality 92.",
+ "scope": "Instructional diagrams, labelled as MAI-generated; not screenshots or evidence of a run. Every label was checked against the workshop code.",
+ "images": [
+  {
+   "file": "agent-loop.webp",
+   "page": "index.md",
+   "width": 2048,
+   "height": 1152,
+   "sha256": "9c9f52aaefa6dbb7b3d45e8e98efec23ab815691590fe86c3872651e85245a49",
+   "purpose": "Your code sends one goal; the SDK runtime in your process loops between the model and the tools; your code writes the report.",
+   "required_labels": [
+    "Your code",
+    "send_and_wait",
+    "SDK runtime",
+    "in your process",
+    "Model",
+    "Tools",
+    "Playwright MCP",
+    "view",
+    "finish_run",
+    "report.md"
+   ],
+   "revisions": [
+    {
+     "operation": "generate",
+     "prompt": "prompts/agent-loop-v1.txt",
+     "png_sha256": "b2f895a589659e179aa0b1cec2141f89ca14291cc18c9ee6b3c5f21ad2ea5b96",
+     "verdict": "Revise: an arrow from Model to Tools implied that the model calls tools directly; the SDK runtime runs every tool call."
+    },
+    {
+     "operation": "edit",
+     "prompt": "prompts/agent-loop-v2.txt",
+     "input_sha256": "b2f895a589659e179aa0b1cec2141f89ca14291cc18c9ee6b3c5f21ad2ea5b96",
+     "png_sha256": "032030a5a4626014123ee9bcfaf66ddc49d8362862bf9925aa988889406d4cc0",
+     "verdict": "Accepted: the Model-to-Tools arrow is gone; the runtime and the tools exchange calls and results in both directions; every label is preserved."
+    }
+   ]
+  },
+  {
+   "file": "tool-boundary.webp",
+   "page": "lessons/02-expose-tools.md",
+   "width": 2048,
+   "height": 1152,
+   "sha256": "1455558a7ff1d2d200b32770d79fee756758571b91c229bdbd5a0d80f3a0cdf3",
+   "purpose": "Six allowed tools inside the allow-list; a guard on its edge; shell, file edits, and other URLs stay outside.",
+   "required_labels": [
+    "Allow-list",
+    "Playwright MCP",
+    "navigate",
+    "snapshot",
+    "wait",
+    "screenshot",
+    "view",
+    "finish_run",
+    "Guard",
+    "shell",
+    "file edits",
+    "other URLs"
+   ],
+   "revisions": [
+    {
+     "operation": "generate",
+     "prompt": "prompts/tool-boundary-v1.txt",
+     "png_sha256": "3a61744b018d74aaf5dd46a57882c42f3c658059cd26780db69514166aa5c292",
+     "verdict": "Revise: the allow-list frame left a large empty area below its contents."
+    },
+    {
+     "operation": "edit",
+     "prompt": "prompts/tool-boundary-v2.txt",
+     "input_sha256": "3a61744b018d74aaf5dd46a57882c42f3c658059cd26780db69514166aa5c292",
+     "png_sha256": "ac8a68a57c78fe0616ef6a96da203e9200c74cdae443ce610b742af2c4be4394",
+     "verdict": "Accepted: a tighter frame and a centered composition; every label and cross-out is preserved."
+    }
+   ],
+   "note": "The first edit request timed out without returning an image and was retried once."
+  },
+  {
+   "file": "run-artifacts.webp",
+   "page": "lessons/05-change-the-page.md",
+   "width": 2048,
+   "height": 1152,
+   "sha256": "19d9d0939f9e7697805d18b1a63b3537fa4bdaff4d8c4ed232f9d7e61d8fda5b",
+   "purpose": "finish_run stages status, summary, and changes; the run folder holds the five files; latest.json becomes the new baseline last.",
+   "required_labels": [
+    "finish_run",
+    "status",
+    "summary",
+    "changes",
+    "Your code",
+    "run folder",
+    "before.png",
+    "after.png",
+    "report.md",
+    "outcome.json",
+    "snapshot.json",
+    "then",
+    "latest.json",
+    "new baseline"
+   ],
+   "revisions": [
+    {
+     "operation": "generate",
+     "prompt": "prompts/run-artifacts-v1.txt",
+     "png_sha256": "1cb59b0796d9e0b1ea6ffd55aab63a3a6d37591840f449f595b3f198fdef6f1d",
+     "verdict": "Accepted: the staged fields match FinishRunParams; the five run files match a changed run; latest.json is written last."
+    }
+   ]
+  },
+  {
+   "file": "sign-in.webp",
+   "page": "getting-ready.md",
+   "width": 2048,
+   "height": 1152,
+   "sha256": "195470c8efd697c16bc22ea8e38f6900b9ea9e494fdcd113e2128f52abb71d52",
+   "purpose": "The SDK's credential order when the code passes no token; in a Codespace, GITHUB_TOKEN is set and carries the owner's Copilot access.",
+   "required_labels": [
+    "first one found is used",
+    "COPILOT_GITHUB_TOKEN",
+    "GH_TOKEN",
+    "GITHUB_TOKEN",
+    "GitHub Copilot CLI login",
+    "GitHub CLI login",
+    "Codespace",
+    "SDK runtime",
+    "GitHub Copilot"
+   ],
+   "revisions": [
+    {
+     "operation": "generate",
+     "prompt": "prompts/sign-in-v1.txt",
+     "png_sha256": "2505b97d5236d20530e96bf53f00f68d73befcb712d1a985e1a5400d69e6fda6",
+     "verdict": "Accepted: five sources in the documented order; GITHUB_TOKEN highlighted as the Codespace source; no token values shown."
+    }
+   ]
+  },
+  {
+   "file": "runtime-hosting.webp",
+   "page": "extensions/b-move-the-runtime.md",
+   "width": 2048,
+   "height": 1152,
+   "sha256": "c22f23dc5176303b45a5cee289931c98fef9eb48be58003d74a80d197e3861fb",
+   "purpose": "In-process hosting (the 2.0 default) versus a copilot-runtime child process over stdio.",
+   "required_labels": [
+    "In process (default)",
+    "Child process (stdio)",
+    "Python process",
+    "Your code",
+    "SDK runtime",
+    "copilot-runtime",
+    "stdio"
+   ],
+   "revisions": [
+    {
+     "operation": "generate",
+     "prompt": "prompts/runtime-hosting-v1.txt",
+     "png_sha256": "5bc3a4c26d843c36b2e70621d51b726c383f4fe87b9c699f1f8597146c744a68",
+     "verdict": "Accepted: both panels match the two hosting modes; the child process is named copilot-runtime, as ps shows."
+    }
+   ]
+  }
+ ]
+}

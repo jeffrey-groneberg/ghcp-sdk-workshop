@@ -1,0 +1,64 @@
+[project]
+site_name = "Webpage Watcher Workshop"
+site_url = "https://jeffrey-groneberg.github.io/ghcp-sdk-workshop/en/"
+site_description = "Build an autonomous webpage watcher in Python with the Microsoft Copilot SDK 2.0 (formerly GitHub Copilot SDK), Playwright MCP, and the built-in view tool."
+repo_url = "https://github.com/jeffrey-groneberg/ghcp-sdk-workshop"
+repo_name = "jeffrey-groneberg/ghcp-sdk-workshop"
+docs_dir = "docs/en"
+site_dir = "site/en"
+nav = [
+  { "Welcome" = "index.md" },
+  { "Getting ready" = "getting-ready.md" },
+  { "Local setup" = "local-setup.md" },
+  { "Build your watcher" = [
+    { "00 - Meet the watcher" = "lessons/00-meet-the-watcher.md" },
+    { "01 - Give the agent a goal" = "lessons/01-give-a-goal.md" },
+    { "02 - Expose tools, not a workflow" = "lessons/02-expose-tools.md" },
+    { "03 - Connect the SDK session" = "lessons/03-connect-the-session.md" },
+    { "04 - Observe the complete loop" = "lessons/04-observe-the-loop.md" },
+    { "05 - Change text and image" = "lessons/05-change-the-page.md" },
+    { "06 - Review the boundaries" = "lessons/06-review-the-boundaries.md" },
+  ] },
+  { "Go further" = [
+    { "A - Remember earlier runs" = "extensions/a-remember-earlier-runs.md" },
+    { "B - Move the runtime out of your process" = "extensions/b-move-the-runtime.md" },
+    { "C - Compare models" = "extensions/c-compare-models.md" },
+    { "D - Sandbox the agent's commands" = "extensions/d-sandbox-commands.md" },
+  ] },
+  { "Reference" = "reference.md" },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "navigation.tabs",
+  "navigation.sections",
+  "navigation.expand",
+  "navigation.path",
+  "navigation.footer",
+  "navigation.top",
+  "toc.follow",
+  "search.highlight",
+  "content.code.copy",
+]
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true
+
+[project.extra]
+generator = false
+alternate = [
+  { name = "English", link = "/ghcp-sdk-workshop/en/", lang = "en" },
+  { name = "中文", link = "/ghcp-sdk-workshop/zh/", lang = "zh" },
+]

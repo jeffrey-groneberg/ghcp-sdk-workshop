@@ -1,0 +1,56 @@
+{
+ "name": "r03-baseline",
+ "command": "python starter.py http://127.0.0.1:8000/",
+ "exit": 0,
+ "duration": 31.431,
+ "lines": [
+  [
+   3.02,
+   "Signed in as jeffrey-groneberg (env)"
+  ],
+  [
+   12.217,
+   "[tool] playwright-browser_navigate"
+  ],
+  [
+   15.651,
+   "[blocked] playwright-browser_take_screenshot: Save only after.png with fullPage=true, type=png, and scale=css."
+  ],
+  [
+   17.603,
+   "[tool] playwright-browser_take_screenshot"
+  ],
+  [
+   20.862,
+   "[blocked] view: Only the assigned before.png and after.png may be viewed."
+  ],
+  [
+   25.29,
+   "[blocked] finish_run: Successfully view the current after.png before finishing."
+  ],
+  [
+   27.335,
+   "[tool] view after.png"
+  ],
+  [
+   30.143,
+   "[tool] finish_run"
+  ],
+  [
+   30.183,
+   "AI credits: 2.18 this run (cap 30)"
+  ],
+  [
+   30.183,
+   "Session journal: /workspaces/ghcp-sdk-workshop/.webwatch/copilot-home/session-state/9fc8fd79-df66-4f18-9a0f-f7da873d13bf/events.jsonl"
+  ],
+  [
+   31.301,
+   "Outcome: baseline"
+  ],
+  [
+   31.301,
+   "Artifacts: /workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/a7955803aa6f42958f124ca59af0541f"
+  ]
+ ]
+}

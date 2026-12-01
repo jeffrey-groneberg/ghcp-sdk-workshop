@@ -1,0 +1,7 @@
+{
+  "status": "changed",
+  "summary": "The Launch marker icon color changed from blue to green. This is the only meaningful visual change detected on the page.",
+  "changes": [
+    "Launch marker icon color changed from blue to green"
+  ]
+}
