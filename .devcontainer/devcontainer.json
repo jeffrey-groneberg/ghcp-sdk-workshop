@@ -33,6 +33,9 @@
       "onAutoForward": "notify"
     }
   },
+  // Go further D: Bubblewrap, the SDK's Linux sandbox, needs new namespaces, mounts, and a
+  // fresh /proc, which Docker's default filters block. Each codespace runs on its own VM.
+  "securityOpt": ["seccomp=unconfined", "apparmor=unconfined", "systempaths=unconfined"],
   "postCreateCommand": "bash .devcontainer/post-create.sh",
   "waitFor": "postCreateCommand"
 }
