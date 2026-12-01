@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import fcntl
 import hashlib
 import html
 import json
@@ -65,8 +64,14 @@ MAX_AI_CREDITS = 30.0  # The smallest session limit the runtime accepts.
 SIGN_IN = (
     "In a Codespace, its own GITHUB_TOKEN signs you in. Otherwise, or if that is refused, "
     "sign in with the GitHub CLI and run the watcher without other tokens: "
-    "env -u GITHUB_TOKEN -u GH_TOKEN gh auth login, then "
-    "env -u GITHUB_TOKEN -u GH_TOKEN python watch.py ... Or set COPILOT_GITHUB_TOKEN."
+    + (
+        "Remove-Item Env:GITHUB_TOKEN, Env:GH_TOKEN -ErrorAction Ignore; gh auth login; "
+        "then python watch.py ... in the same PowerShell window."
+        if sys.platform == "win32"
+        else "env -u GITHUB_TOKEN -u GH_TOKEN gh auth login, then "
+        "env -u GITHUB_TOKEN -u GH_TOKEN python watch.py ..."
+    )
+    + " Or set COPILOT_GITHUB_TOKEN."
 )
 Observation = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)]
 
@@ -284,6 +289,19 @@ class RunContext:
         return result, report
 
 
+def lock_without_waiting(handle) -> None:
+    """Lock an open file for this run; raise OSError at once if another run holds it."""
+    if sys.platform == "win32":
+        import msvcrt
+
+        handle.seek(0)
+        msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+    else:
+        import fcntl
+
+        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
 @contextmanager
 def open_run(url: str, output: Path, remember: bool = False) -> Iterator[RunContext]:
     url = normalize_url(url)
@@ -300,8 +318,8 @@ def open_run(url: str, output: Path, remember: bool = False) -> Iterator[RunCont
     monitor_directory.mkdir(parents=True, exist_ok=True)
     with (monitor_directory / ".lock").open("a", encoding="utf-8") as handle:
         try:
-            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError as error:
+            lock_without_waiting(handle)
+        except OSError as error:
             raise WorkshopError("Another run is already checking this URL with this configuration.") from error
         latest = monitor_directory / "latest.json"
         previous = None

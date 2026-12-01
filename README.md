@@ -57,7 +57,7 @@ Never share tokens, `~/.config/gh`, or `.webwatch/copilot-home`. In a container 
 > **Organizer:** publish the workshop files before sharing the button. It opens the repository's creation flow; select the workshop branch if it has not been merged into the default branch. Dependency downloads and authentication are pre-work, outside the lesson's hour.
 
 <details>
-<summary>Local fallback: macOS, Linux, or WSL</summary>
+<summary>Local fallback: macOS, Linux, WSL, or Windows</summary>
 
 From this repository, with Python 3.11+, Node 22+, and the [GitHub CLI](https://cli.github.com/):
 
@@ -72,7 +72,7 @@ gh auth login
 python watch.py --list-models
 ```
 
-Skip `gh auth login` if `gh auth status` already shows your account. If `GH_TOKEN` or `GITHUB_TOKEN` is set in your shell, the SDK uses it first; check the `Signed in as` line. On Linux/WSL, install browser system libraries with `npm run browser:install -- --with-deps` instead. The support code uses POSIX file locking, so native Windows users should use Codespaces or WSL.
+Skip `gh auth login` if `gh auth status` already shows your account. If `GH_TOKEN` or `GITHUB_TOKEN` is set in your shell, the SDK uses it first; check the `Signed in as` line. On Linux/WSL, install browser system libraries with `npm run browser:install -- --with-deps` instead. On native Windows, use PowerShell: create the environment with `py -m venv .venv`, activate it with `.venv\Scripts\Activate.ps1`, and run the other commands unchanged. Live runs on Windows are not tested yet.
 
 </details>
 

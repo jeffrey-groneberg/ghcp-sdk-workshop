@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "demo": "python3 -m http.server 8000 --bind 127.0.0.1 --directory demo",
+    "demo": "node demo/serve.mjs",
     "browser:install": "playwright install chromium",
     "test:mcp": "node --test tests/mcp.test.mjs"
   },

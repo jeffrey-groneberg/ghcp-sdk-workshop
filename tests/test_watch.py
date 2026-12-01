@@ -5,6 +5,7 @@ import io
 import json
 import re
 import struct
+import sys
 import tempfile
 import unittest
 import zlib
@@ -141,14 +142,14 @@ class WatchTests(unittest.TestCase):
 
     def test_baseline_then_unchanged_advance_without_reports(self):
         latest = self.baseline()
-        first = json.loads(latest.read_text())
+        first = json.loads(latest.read_text(encoding="utf-8"))
         with open_run(URL, self.output) as run:
             self.assertEqual(run.previous.run_id, first["run_id"])
             capture_and_inspect(run)
             asyncio.run(finish(run, "unchanged"))
             _, report = run.publish()
             self.assertIsNone(report)
-            self.assertNotEqual(json.loads(latest.read_text())["run_id"], first["run_id"])
+            self.assertNotEqual(json.loads(latest.read_text(encoding="utf-8"))["run_id"], first["run_id"])
             self.assertFalse(list(self.output.rglob("report.md")))
 
     def test_changed_report_has_portable_images_and_escaped_observations(self):
@@ -161,7 +162,7 @@ class WatchTests(unittest.TestCase):
                 "A visible update.",
             ))
             _, report = run.publish()
-            body = report.read_text()
+            body = report.read_text(encoding="utf-8")
             self.assertIn("![Before](before.png)", body)
             self.assertIn("![After](after.png)", body)
             self.assertIn(URL, body)
@@ -259,24 +260,24 @@ class WatchTests(unittest.TestCase):
 
     def test_atomic_write_keeps_old_file_on_replace_failure(self):
         path = Path(self.temporary) / "state.json"
-        path.write_text("old")
+        path.write_text("old", encoding="utf-8")
         with patch.object(Path, "replace", side_effect=OSError("replace failed")):
             with self.assertRaises(OSError):
                 atomic_write(path, "new")
-        self.assertEqual(path.read_text(), "old")
+        self.assertEqual(path.read_text(encoding="utf-8"), "old")
         self.assertEqual(list(path.parent.glob("*.tmp")), [])
 
     def test_corrupt_baseline_is_not_silently_reset(self):
         latest = self.baseline()
-        latest.write_text('{"version": 42}')
+        latest.write_text('{"version": 42}', encoding="utf-8")
         with self.assertRaisesRegex(WorkshopError, "Invalid baseline"):
             with open_run(URL, self.output):
                 self.fail("A corrupt baseline must not start a new run.")
-        self.assertEqual(latest.read_text(), '{"version": 42}')
+        self.assertEqual(latest.read_text(encoding="utf-8"), '{"version": 42}')
 
     def test_modified_baseline_image_is_rejected(self):
         latest = self.baseline()
-        state = json.loads(latest.read_text())
+        state = json.loads(latest.read_text(encoding="utf-8"))
         (latest.parent / "runs" / state["run_id"] / "after.png").write_bytes(png((255, 0, 0)))
         with self.assertRaisesRegex(WorkshopError, "modified"):
             with open_run(URL, self.output):
@@ -369,7 +370,8 @@ class WatchTests(unittest.TestCase):
             get_auth_status=AsyncMock(return_value=refused),
             list_models=AsyncMock(return_value=[vision_model()]),
         )
-        with self.assertRaisesRegex(WorkshopError, "env -u GITHUB_TOKEN -u GH_TOKEN gh auth login"):
+        fallback = "Remove-Item Env:GITHUB_TOKEN" if sys.platform == "win32" else "env -u GITHUB_TOKEN -u GH_TOKEN gh auth login"
+        with self.assertRaisesRegex(WorkshopError, re.escape(fallback)):
             asyncio.run(watch.available_models(client))
         client.list_models.assert_not_called()
         client.get_auth_status.return_value = SimpleNamespace(is_authenticated=True, login="octocat", auth_type="env")
@@ -457,8 +459,8 @@ class WatchTests(unittest.TestCase):
 
     def test_readme_exercises_complete_the_supplied_starter(self):
         namespace = {"__name__": "completed_starter"}
-        exec(compile((ROOT / "starter.py").read_text(), "starter.py", "exec"), namespace)
-        core = (ROOT / "README.md").read_text().split("\n## Stretch exercises")[0]
+        exec(compile((ROOT / "starter.py").read_text(encoding="utf-8"), "starter.py", "exec"), namespace)
+        core = (ROOT / "README.md").read_text(encoding="utf-8").split("\n## Stretch exercises")[0]
         exercises = 0
         for block in re.findall(r"```python\n(.*?)```", core, re.DOTALL):
             first = ast.parse(block).body[0]
