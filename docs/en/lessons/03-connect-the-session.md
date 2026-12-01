@@ -49,8 +49,8 @@ for many users would pass `github={"token": ...}` instead.
 - ❹ **AI credits**: what this run used, against the cap from `execution`.
 
 The guard's pre-tool hook (`hooks`) prints each `[tool]` line after it
-approves the call. The same numbers mark the highlighted lines in the code
-below.
+approves the call. The same numbers mark the highlighted lines in the
+reference solution below. The skeleton's `TODO` numbers are a separate list.
 
 ### 1. Your turn: write `build_session()`
 
@@ -171,7 +171,8 @@ corrects itself.
 ## Try one
 
 - **Go below the floor.** Run with `--max-credits 29`. The runtime rejects
-  the session before any prompt is sent: `Minimum session limit is 30 AI credits.`
+  the session before any prompt is sent: after two SDK tracebacks, the run
+  ends with `Error: ...` and `Minimum session limit is 30 AI credits.`
 - **Find your prompt.** Open the `Session journal:` file the run printed. Its
   `user.message` event holds your goal and the run context from lesson 01.
 

@@ -39,7 +39,7 @@ SDK 2.0 没有默认模式。`mode="empty"` 只启用每个会话明确选用的
 - ❸ **`finish_run`**：你的应用的工具，通过 `tools` 定义。一次成功的调用会结束这一回合。
 - ❹ **AI credits**：本次运行的用量，以及 `execution` 设定的上限。
 
-守卫的工具调用前钩子（`hooks`）在批准调用之后打印每一行 `[tool]`。下方代码中高亮的行用相同的编号标出。
+守卫的工具调用前钩子（`hooks`）在批准调用之后打印每一行 `[tool]`。下方参考答案中高亮的行用相同的编号标出；骨架代码中的 `TODO` 编号是另一套序号。
 
 ### 1. 动手：编写 `build_session()` { #1-your-turn-write-build_session }
 
@@ -121,7 +121,7 @@ python starter.py http://127.0.0.1:8000/
 
 ## 试一试 { #try-one }
 
-- **低于最低值。**使用 `--max-credits 29` 运行。运行时会在发送任何提示词之前拒绝这个会话：`Minimum session limit is 30 AI credits.`
+- **低于最低值。**使用 `--max-credits 29` 运行。运行时会在发送任何提示词之前拒绝这个会话：先输出两段 SDK 的 traceback，最后以 `Error: ...` 和 `Minimum session limit is 30 AI credits.` 结束。
 - **找到你的提示词。**打开本次运行打印出的 `Session journal:` 文件。其中的 `user.message` 事件包含你的目标，以及第 01 课中介绍的运行上下文。
 
 [下一课：观察完整的循环](04-observe-the-loop.md)。

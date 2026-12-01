@@ -37,7 +37,8 @@ experimental WebMCP browser API.
 - ❷ **`custom:finish_run`**: your app's tool for the decision.
 - ❸ **Four Playwright tools**: open the page, read its structure, wait, and save a full-page PNG.
 
-The same numbers mark the highlighted lines in the code below.
+The same numbers mark the highlighted lines in the reference solution below.
+The skeleton's `TODO` numbers are a separate list.
 
 ### 1. Your turn: write the allow-list
 

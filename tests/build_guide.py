@@ -26,7 +26,7 @@ ROOT_PAGE = """<!doctype html>
 <link rel="alternate" hreflang="en" href="en/">
 <link rel="alternate" hreflang="zh" href="zh/">
 <script>location.replace(/^zh\\b/i.test(navigator.language || "") ? "zh/" : "en/");</script>
-<meta http-equiv="refresh" content="0; url=en/">
+<noscript><meta http-equiv="refresh" content="0; url=en/"></noscript>
 </head>
 <body>
 <p><a href="en/">Webpage Watcher Workshop</a> · <a href="zh/" lang="zh">网页监视器工作坊</a></p>
