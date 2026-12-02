@@ -53,7 +53,7 @@ every run sees the same pixels until you edit the file.
 | --- | --- |
 | `starter.py` | **Yours.** Three exercises: the goal, the tools, and the session. |
 | `watch.py` | Provided. The finished watcher and its command line; `starter.py` reuses its runner. |
-| `workshop_support.py` | Provided. Run folders, the `finish_run` tool, the guard that checks every tool call, and safe report writing. |
+| `workshop_support.py` | Provided. Run folders, the `finish_run` tool, the guard that checks every tool call, the image that joins two captures, and safe report writing. |
 | `playwright-mcp.config.json` | Provided. How Playwright MCP launches Chromium: headless, 1280 × 800, no inline images. |
 | `demo/index.html` | The page you watch and change. |
 

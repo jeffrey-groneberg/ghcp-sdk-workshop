@@ -5,7 +5,9 @@ what each one costs and what it notices.
 
 ## Try it
 
-List the models your account can use for this watcher:
+List the models your account can use for this watcher. Any listed model works,
+including one that accepts a single image per prompt: the agent always views
+one image.
 
 ```sh
 python watch.py --list-models
@@ -20,7 +22,7 @@ python watch.py http://127.0.0.1:8000/ --model <another-listed-model> --output .
 ```
 
 In `demo/index.html`, change the price line to
-`<p class="price">$39 / month</p>`, then run both commands again.
+`<p class="price">$49 / month</p>`, then run both commands again.
 
 !!! question "Why separate output folders?"
 

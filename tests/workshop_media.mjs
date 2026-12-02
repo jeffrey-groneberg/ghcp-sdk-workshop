@@ -225,6 +225,17 @@ async function reportBuildMap(browser) {
   });
 }
 
+// The one image the agent viewed in the recorded unchanged run, exactly as the runner built it.
+async function comparisonFigure(browser) {
+  const file = path.join(RECORDINGS, "runs/r04-unchanged/comparison.png");
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
+    body { margin: 0; padding: 20px; background: #fff; }
+    #region { display: inline-block; }
+    img { display: block; width: 940px; border: 1px solid #d0d7de; border-radius: 8px; }
+  </style></head><body><div id="region"><img alt="" src="${dataUrl(file)}"></div></body></html>`;
+  await capture(browser, { name: "04-comparison", html, marks: [], map: false });
+}
+
 async function imageChange(browser) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   await page.goto(pathToFileURL(path.join(ROOT, "demo/index.html")).href);
@@ -330,11 +341,12 @@ try {
     { groups: [["AI credits:"]] },
   ]));
   await capture(browser, terminalMap("04-build-map", runRows("r04-unchanged"), [
-    { groups: [["[tool] view before.png"], ["[tool] view after.png"]] },
+    { groups: [["[tool] view comparison.png"]] },
     { groups: [["Outcome: unchanged"]] },
     { groups: [["AI credits:"]] },
     { groups: [["Session journal:"]] },
   ]));
+  await comparisonFigure(browser);
   await reportBuildMap(browser);
   await imageChange(browser);
   await capture(browser, terminalMap("A-build-map", runRows("r07-remember"), [

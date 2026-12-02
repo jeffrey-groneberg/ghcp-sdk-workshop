@@ -1,10 +1,10 @@
 # Change text and image
 
 Change the demo page twice: first a price, then only a color. Each time the
-agent compares the screenshots and decides `changed`, and your code writes a
-report with the evidence.
+agent compares the two captures in `comparison.png` and decides `changed`, and
+your code writes a report with the evidence.
 
-![A run folder holds before.png, after.png, report.md, outcome.json, and snapshot.json. The agent's finish_run call stages the decision; Python writes the report and the JSON files, and only then moves latest.json to the new baseline.](../assets/diagrams/run-artifacts.webp){ width="960" height="540" loading="lazy" }
+![A run folder holds before.png, after.png, comparison.png, report.md, outcome.json, and snapshot.json. The agent's finish_run call stages the decision; Python writes the report and the JSON files, and only then moves latest.json to the new baseline.](../assets/diagrams/run-artifacts.webp){ width="960" height="540" loading="lazy" }
 
 *MAI-generated diagram. [Full size](../assets/diagrams/run-artifacts.webp).*
 
@@ -84,8 +84,8 @@ with:
 <circle cx="100" cy="90" r="70" fill="#16a34a"/>
 ```
 
-Run again. The agent should report the marker's new color. In our recorded run it
-observed: "Launch marker icon color changed from blue to green".
+Run again. The agent should report the marker's new color. In our recorded run
+its summary read: "The Launch marker icon color changed from blue to green."
 
 ![The launch marker card before and after the edit: the circle turns from blue to green; the text is unchanged.](../assets/workshop/05-image-change.webp){ width="1060" loading="lazy" }
 
@@ -96,12 +96,26 @@ A changed run leaves a portable folder:
 ```text
 before.png            the previous run's screenshot
 after.png             this run's screenshot
+comparison.png        both side by side: the image the agent viewed
 report.md             the change report
 outcome.json          the decision the agent staged
 snapshot.json         URL, capture time, image hash, status, and session ID
 page-<time>.yml       Playwright MCP's page snapshot
 console-<time>.log    Playwright MCP's console log
 ```
+
+Every run folder is in `.webwatch/`, the watcher's output folder from lesson
+03, here in the repository root, at
+`.webwatch/<page-key>/runs/<run-id>/`, where `<page-key>` is a hash of the URL
+and the capture setup (browser settings, browser version, and platform). Each
+run prints its folder on the `Artifacts:` line. To list every report so far:
+
+```sh
+ls .webwatch/*/runs/*/report.md
+```
+
+In PowerShell, use `Get-ChildItem .webwatch -Recurse -Filter report.md`. Git
+ignores `.webwatch/`, and `--output DIR` puts it elsewhere.
 
 **Catch up:** this lesson changes no code. If the page edits went wrong,
 `git checkout demo/index.html` restores the original page.

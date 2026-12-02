@@ -1,8 +1,8 @@
 # 修改文字和图片
 
-修改演示页面两次：先改价格，再只改颜色。每次智能体（agent）都会比较截图并判定为 `changed`，然后你的代码会写一份附带证据的报告。
+修改演示页面两次：先改价格，再只改颜色。每次智能体（agent）都会在 `comparison.png` 中比较两次截图并判定为 `changed`，然后你的代码会写一份附带证据的报告。
 
-![一个运行文件夹包含 before.png、after.png、report.md、outcome.json 和 snapshot.json。智能体调用 finish_run 暂存决定；Python 写入报告和 JSON 文件，然后才把 latest.json 更新为新的基线。](../assets/diagrams/run-artifacts.webp){ width="960" height="540" loading="lazy" }
+![一个运行文件夹包含 before.png、after.png、comparison.png、report.md、outcome.json 和 snapshot.json。智能体调用 finish_run 暂存决定；Python 写入报告和 JSON 文件，然后才把 latest.json 更新为新的基线。](../assets/diagrams/run-artifacts.webp){ width="960" height="540" loading="lazy" }
 
 *由 MAI 生成的示意图。[查看原图](../assets/diagrams/run-artifacts.webp)。*
 
@@ -70,7 +70,7 @@ python starter.py http://127.0.0.1:8000/
 <circle cx="100" cy="90" r="70" fill="#16a34a"/>
 ```
 
-再运行一次。智能体应该会报告标记的新颜色。在我们录制的运行中，它的观察结果是："Launch marker icon color changed from blue to green"（发射标记图标的颜色从蓝色变成了绿色）。
+再运行一次。智能体应该会报告标记的新颜色。在我们录制的运行中，它的摘要写道："The Launch marker icon color changed from blue to green."（发射标记图标的颜色从蓝色变成了绿色。）
 
 ![编辑前后的发射标记卡片：圆形从蓝色变为绿色；文字没有变化。](../assets/workshop/05-image-change.webp){ width="1060" loading="lazy" }
 
@@ -81,12 +81,21 @@ python starter.py http://127.0.0.1:8000/
 ```text
 before.png            the previous run's screenshot
 after.png             this run's screenshot
+comparison.png        both side by side: the image the agent viewed
 report.md             the change report
 outcome.json          the decision the agent staged
 snapshot.json         URL, capture time, image hash, status, and session ID
 page-<time>.yml       Playwright MCP's page snapshot
 console-<time>.log    Playwright MCP's console log
 ```
+
+每个运行文件夹都位于 `.webwatch/` 中，也就是第 03 课介绍的监视器输出文件夹，在本工作坊中位于仓库根目录，路径为 `.webwatch/<page-key>/runs/<run-id>/`，其中 `<page-key>` 是 URL 和截图环境（浏览器设置、浏览器版本和平台）的哈希值。每次运行都会在 `Artifacts:` 行打印它的文件夹。要列出目前所有的报告：
+
+```sh
+ls .webwatch/*/runs/*/report.md
+```
+
+在 PowerShell 中，请使用 `Get-ChildItem .webwatch -Recurse -Filter report.md`。Git 会忽略 `.webwatch/`，`--output DIR` 可以把它放到别处。
 
 **赶上进度：**本课不修改代码。如果页面改错了，`git checkout demo/index.html` 可以恢复原始页面。
 

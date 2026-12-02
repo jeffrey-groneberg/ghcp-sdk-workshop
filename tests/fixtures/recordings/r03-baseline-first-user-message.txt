@@ -3,14 +3,14 @@ Check this URL for meaningful changes since the previous run. Capture and compar
 Run context:
 {
   "url": "http://127.0.0.1:8000/",
-  "previous_screenshot": null,
   "previous_capture": null,
-  "current_screenshot": "/workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/a7955803aa6f42958f124ca59af0541f/after.png",
+  "current_screenshot": "/workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/7a7acad34489431ab1917eb7afaad752/after.png",
   "screenshot_arguments": {
-    "filename": "/workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/a7955803aa6f42958f124ca59af0541f/after.png",
+    "filename": "/workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/7a7acad34489431ab1917eb7afaad752/after.png",
     "fullPage": true,
     "type": "png",
     "scale": "css"
   },
+  "comparison_screenshot": null,
   "output_tool": "finish_run"
 }

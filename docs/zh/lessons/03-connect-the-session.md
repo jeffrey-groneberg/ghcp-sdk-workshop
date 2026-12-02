@@ -26,15 +26,17 @@ return CopilotClient(
 )
 ```
 
-SDK 2.0 没有默认模式。`mode="empty"` 只启用每个会话明确选用的功能，不继承技能、文件钩子或跨会话记忆。它需要自己的存储，因此会话日志写入 `.webwatch/copilot-home`，而不是你个人的 `~/.copilot`。`RuntimeConnection.for_default` 把运行时加载到监视器自己的 Python 进程中，这是 2.0 的默认方式。没有 `github` 选项时，运行时按照它的[凭据顺序](../getting-ready.md#check-your-sign-in)登录；代表许多用户工作的服务则应改为传入 `github={"token": ...}`。
+SDK 2.0 没有默认模式。`mode="empty"` 只启用每个会话明确选用的功能，不继承技能、文件钩子或跨会话记忆。它需要自己的存储，因此会话日志写入 `.webwatch/copilot-home`，而不是你个人的 `~/.copilot`。`.webwatch` 是监视器的输出文件夹，这个名字是本工作坊自己选的（取自 webpage watcher，即网页监视器），不是 SDK 的约定：它是 `watch.py` 中 `--output` 的默认值。监视器会在你运行它的文件夹中创建它，在本工作坊中就是仓库根目录，Git 会忽略它。第 05 课的运行文件夹也放在这里。
+
+`RuntimeConnection.for_default` 把运行时加载到监视器自己的 Python 进程中，这是 2.0 的默认方式。没有 `github` 选项时，运行时按照它的[凭据顺序](../getting-ready.md#check-your-sign-in)登录；代表许多用户工作的服务则应改为传入 `github={"token": ...}`。
 
 ## 构建 { #build }
 
 **你将构建的内容。**
 
-![第一次运行的终端跟踪输出，带有四个编号框：1 Playwright 的导航和截图行，其中包括一次被拦截的截图请求，2 view after.png，3 finish_run，4 AI credits 行。](../assets/workshop/03-build-map.webp){ width="940" loading="lazy" }
+![第一次运行的终端跟踪输出，带有四个编号框：1 Playwright 的导航和截图行，2 view after.png，3 finish_run，4 AI credits 行。](../assets/workshop/03-build-map.webp){ width="940" loading="lazy" }
 
-- ❶ **浏览器步骤**：由 `mcp` 启动的服务器提供的 Playwright MCP 工具。守卫拦截了一次参数错误的截图请求，模型随后重试了一次。
+- ❶ **浏览器步骤**：由 `mcp` 启动的服务器提供的 Playwright MCP 工具：打开页面，然后保存 `after.png`。
 - ❷ **`view after.png`**：通过 `tools` 允许的内置工具，把新截图展示给模型。
 - ❸ **`finish_run`**：你的应用的工具，通过 `tools` 定义。一次成功的调用会结束这一回合。
 - ❹ **AI credits**：本次运行的用量，以及 `execution` 设定的上限。
@@ -102,7 +104,7 @@ async def build_session(
 
 - **`tools`**：`run.finish_tool()` 是一个带 Pydantic 模式的小型 `@define_tool` 函数，字段为 `status`、`summary` 和 `changes`。它是一个**终止工具**（`is_terminal=True`）：成功的调用会结束智能体（agent）的这一回合，失败的调用会返回错误，让模型自行纠正。它从不浏览，也从不比较；这些决定属于智能体。
 - **`mcp`**：`run.mcp_server()` 通过 stdio 配置已安装的官方 `@playwright/mcp` 服务器。它在运行文件夹中用仓库里签入的浏览器配置启动 Node，并且不向它传递任何 GitHub 凭据。
-- **`permissions`** 和 **`hooks`**：守卫只允许指定的 URL 和截图路径，拒绝无关的文件和操作，并在截图被查看之前拒绝 `finish_run`。
+- **`permissions`** 和 **`hooks`**：守卫只允许指定的 URL 和截图路径，拒绝无关的文件和操作，并在模型查看新截图之前拒绝 `finish_run`。
 - **`execution`**：AI credits 上限，在 SDK 2.0.4 中标记为 **Experimental**，源码说明为 "Limits applied to this session's current accounting window"（作用于该会话当前计费窗口的限制）。它是一个软上限：每次模型调用之后检查用量，一旦剩余 10% 或更少，运行时就会在不带工具的情况下发起最后一次模型调用。这时监视器无法调用 `finish_run`，也不会发布任何内容。这个上限有一个最低值："The value must be at least 30 and greater than the AI Credits the session has already used; a lower value is rejected."（该值必须至少为 30，并且大于会话已经使用的 AI Credits；更低的值会被拒绝。）默认的 `--max-credits 30` 就是这个最低值。
 
 **运行：**让 `npm run demo` 在它的终端中保持运行（如果那个终端已经关掉了，就在仓库根目录中重新运行 `npm run demo`），然后在第二个终端中执行：

@@ -12,7 +12,7 @@ SDK 区分三类工具：运行时内置工具（例如 `view`）、来自 MCP �
 
 在 SDK 2.0 中，处于 `mode="empty"` 的客户端会拒绝创建没有允许列表的会话，因此环境中现成的 shell、文件编辑或网络工具都不会混进来。
 
-`browser_snapshot` 返回的是无障碍快照，**不是图片**。MCP 配置还关闭了内联截图图片，因此模型只能通过对已保存的 PNG 文件（包括上一次运行的文件）调用 `view` 来看到像素。它还关闭了被访问的页面可能通过实验性的 WebMCP 浏览器 API 注册的工具。
+`browser_snapshot` 返回的是无障碍快照，**不是图片**。MCP 配置还关闭了内联截图图片，因此模型只能通过 `view` 看到像素：第一次运行时是新截图，之后是一张把上一次截图和本次截图拼在一起的图片（第 04 课）。它还关闭了被访问的页面可能通过实验性的 WebMCP 浏览器 API 注册的工具。
 
 ## 构建 { #build }
 
@@ -36,7 +36,7 @@ SDK 区分三类工具：运行时内置工具（例如 `view`）、来自 MCP �
 
 | 能力 | 提供方 | 用途 |
 | --- | --- | --- |
-| `view` | 运行时内置工具 | 把已保存的修改前后两张图片的像素交给模型。 |
+| `view` | 运行时内置工具 | 把像素交给模型：第一次运行时是 `after.png`，之后是并排显示两次截图的 `comparison.png`。 |
 | `finish_run` | 你的应用（`workshop_support.py`） | 暂存决定和观察结果，以便安全地写入本地。 |
 | `browser_navigate`、`browser_snapshot`、`browser_wait_for` | Playwright MCP | 打开页面、读取页面结构，并在需要时等待。 |
 | `browser_take_screenshot` | Playwright MCP | 保存整页 PNG。 |
@@ -77,7 +77,7 @@ python -c "from starter import allowed_tools; print(*allowed_tools().to_list(), 
 
 ## 试一试 { #try-one }
 
-- **拿走它的眼睛。**删除 `.add_builtin("view")` 并运行检查：只剩五行。这个智能体能截取页面，却永远看不到它；而在截图被查看之前，守卫会拒绝 `finish_run`。试完之后把它加回去。
+- **拿走它的眼睛。**删除 `.add_builtin("view")` 并运行检查：只剩五行。这个智能体能截取页面，却永远看不到它；而在新截图被查看之前，守卫会拒绝 `finish_run`。试完之后把它加回去。
 - **看看你没有选的工具。**把 `MCP_TOOLS` 和 [Playwright MCP README 中的工具](https://github.com/microsoft/playwright-mcp/blob/v0.0.86/README.md)比较一下：你只选用了其中四个。
 
 [下一课：连接 SDK 会话](03-connect-the-session.md)。

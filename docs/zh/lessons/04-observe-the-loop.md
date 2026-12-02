@@ -1,6 +1,6 @@
 # 观察完整的循环
 
-在未修改的页面上再次运行监视器。这次智能体（agent）有了上一张截图：它会检查两张图片，并判定为 `unchanged`。
+在未修改的页面上再次运行监视器。这次有了上一次截图：运行器把它和新截图并排放进一张图片，智能体（agent）比较这两次截图，并判定为 `unchanged`。
 
 ## 工作原理 { #how-it-works }
 
@@ -12,13 +12,21 @@ await session.send_and_wait(prompt, timeout=args.timeout)
 
 `send_and_wait` 发送你的提示词，并在智能体的回合结束时返回。在这期间，由 SDK 运行这个循环：模型请求一次工具调用，你的钩子和权限处理程序检查这次调用，工具运行，结果返回给模型，如此反复，直到 `finish_run` 成功。这次调用前后的代码负责检查登录、报告成本、清理并发布结果。它从不用脚本控制浏览过程。
 
+智能体保存 `after.png` 后，运行器把它和上一次截图拼接成 `comparison.png`：左边是上一次截图，右边是新截图，上方分别标有 **Before (previous capture)** 和 **After (current capture)**。智能体只查看这一张图片。下面是我们录制的未变化运行中它收到的图片：
+
+![我们录制的未变化运行中智能体查看的 comparison.png：深色横条上，左边标有 Before (previous capture)，右边标有 After (current capture)，下方是两张相同的 Orbit 演示页面截图，价格为 $19 / month，发射标记为蓝色。](../assets/workshop/04-comparison.webp){ width="982" loading="lazy" }
+
+!!! question "为什么用一张图片，而不是两张？"
+
+    有些视觉模型每个提示词只接受一张图片。一张同时包含两次截图的图片适用于你的账号列出的所有视觉模型，图上的标签也会告诉模型哪边是哪次截图。
+
 ## 构建 { #build }
 
 **你将看到的内容。**
 
-![第二次运行的终端跟踪输出，带有四个编号框：1 view before.png 和 view after.png，2 Outcome: unchanged，3 AI credits 行，4 会话日志路径。](../assets/workshop/04-build-map.webp){ width="940" loading="lazy" }
+![第二次运行的终端跟踪输出，带有四个编号框：1 view comparison.png，2 Outcome: unchanged，3 AI credits 行，4 会话日志路径。](../assets/workshop/04-build-map.webp){ width="940" loading="lazy" }
 
-- ❶ **两次 `view` 调用**：智能体查看上一张截图和新截图。
+- ❶ **一次 `view` 调用**：`comparison.png`，上一次截图和新截图并排显示。
 - ❷ **`Outcome: unchanged`**：`finish_run` 暂存结果之后，由运行器发布。
 - ❸ **AI credits（AI 积分）**：每次运行都会发起模型请求，结果为未变化的运行也一样。
 - ❹ **会话日志**：运行时自己对这一回合的记录。
@@ -43,7 +51,7 @@ result, report = run.publish()
 print(f"Outcome: {result.status}")
 ```
 
-守卫会强制执行这条规则：在模型查看过当前的 `after.png`（如果有 `before.png`，也要查看它）之前，`finish_run` 都会失败。
+守卫会强制执行这条规则：这里 `view` 只能打开 `comparison.png`，每次截图只能查看一次；在模型查看它之前，`finish_run` 都会失败。图中的 `[blocked] view` 一行就是这条规则在起作用：模型先请求了另一个文件，守卫指明要查看 `comparison.png`。
 
 ### 1. 再运行一次 { #1-run-it-again }
 
@@ -77,7 +85,7 @@ python starter.py http://127.0.0.1:8000/
 | `external_tool.requested`、`external_tool.completed` | `finish_run`，它在监视器自己的进程中运行。 |
 | `session.usage_record` | 每次模型调用的用量。 |
 
-AI credits 行来自会话的用量指标 `session.rpc.usage.get_metrics()`，2.0.4 源码把这个 API 组标记为实验性。在我们使用 `claude-haiku-4.5` 录制的运行中，一次运行大约花费 2 到 3 个 AI credits。
+AI credits 行来自会话的用量指标 `session.rpc.usage.get_metrics()`，2.0.4 源码把这个 API 组标记为实验性。在我们录制的运行中，使用 `claude-haiku-4.5` 时一次运行大约花费 2 个 AI credits，使用 `gpt-5.6-luna` 时大约花费 0.25 个。
 
 **赶上进度：**运行 `python checkpoints/restore.py 03`，然后运行两次 `python starter.py http://127.0.0.1:8000/`。
 

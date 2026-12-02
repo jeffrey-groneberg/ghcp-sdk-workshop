@@ -1,0 +1,5 @@
+Add exactly one new file row to the column inside the "run folder", directly below "after.png" and above "report.md". The new row has the same small file icon, size, color, and text style as the other rows and is labeled "comparison.png".
+
+The column then lists six files in this order, evenly spaced: "before.png", "after.png", "comparison.png", "report.md", "outcome.json", "snapshot.json". Make the folder outline taller if needed so all six rows fit with the same even spacing, and keep the folder vertically centered with the other elements.
+
+Keep everything else exactly as it is: the card labeled "finish_run" with its three rows "status", "summary", and "changes"; the box labeled "Your code"; the two thick indigo arrows; the arrow labeled "then"; the file labeled "latest.json" with the indigo tag "new baseline"; the colors, the white background, and the landscape framing. Every label exactly as written and spelled, each appearing only once. Sharp, readable text. No new labels, icons, or decorations.

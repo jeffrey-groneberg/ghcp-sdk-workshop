@@ -54,8 +54,12 @@ policy and hooks, an AI-credit cap, and durable output.
   `GITHUB_TOKEN`, which carries the owner's own Copilot access. The fallback is
   `gh auth login` (prefixed with `env -u GITHUB_TOKEN -u GH_TOKEN`) or
   `COPILOT_GITHUB_TOKEN`.
-- Every run makes model requests. A run costs about 2 to 3 AI credits; the
+- Every run makes model requests. A run costs about 2 AI credits with
+  claude-haiku-4.5 and about 0.25 with gpt-5.6-luna (recorded runs); the
   per-session cap defaults to the runtime minimum of 30.
+- Any vision model that accepts PNG works, including models that accept one
+  image per prompt: the runner joins the previous and current captures in
+  comparison.png, and the agent views that one image.
 - The hour: 1 goal (10 min), 2 tools (10), 3 session (15), 4 the complete
   loop (10), 5 text and image changes (10), 6 boundaries and stopping (5).
   Codespace setup and sign-in are pre-work.

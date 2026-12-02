@@ -4,7 +4,7 @@
 
 ## 动手试试 { #try-it }
 
-列出你的账号可以用于这个监视器的模型：
+列出你的账号可以用于这个监视器的模型。列出的任何模型都可以使用，包括每个提示词只接受一张图片的模型：智能体始终只查看一张图片。
 
 ```sh
 python watch.py --list-models
@@ -17,7 +17,7 @@ python watch.py http://127.0.0.1:8000/ --output .webwatch/compare-a
 python watch.py http://127.0.0.1:8000/ --model <another-listed-model> --output .webwatch/compare-b
 ```
 
-在 `demo/index.html` 中，把价格那一行改为 `<p class="price">$39 / month</p>`，然后再次运行这两条命令。
+在 `demo/index.html` 中，把价格那一行改为 `<p class="price">$49 / month</p>`，然后再次运行这两条命令。
 
 !!! question "为什么要用不同的输出文件夹？"
 

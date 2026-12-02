@@ -31,7 +31,13 @@ return CopilotClient(
 SDK 2.0 has no default mode. `mode="empty"` enables only what each session
 opts into, with no inherited skills, file hooks, or cross-session memory. It
 needs its own storage, so session journals go to `.webwatch/copilot-home`, not
-your personal `~/.copilot`. `RuntimeConnection.for_default` loads the runtime
+your personal `~/.copilot`. `.webwatch` is the watcher's output folder, a name
+this workshop chose (for webpage watcher), not an SDK convention: it is the
+default of `--output` in `watch.py`. The watcher creates it in the folder you
+run it from, here the repository root, and Git ignores it. Lesson 05's run
+folders go there too.
+
+`RuntimeConnection.for_default` loads the runtime
 into the watcher's own Python process, the 2.0 default. With no `github`
 option, the runtime signs in through its
 [credential order](../getting-ready.md#check-your-sign-in); a service acting
@@ -41,9 +47,9 @@ for many users would pass `github={"token": ...}` instead.
 
 **What you'll build.**
 
-![A first run's terminal trace with four numbered outlines: 1 the Playwright navigate and screenshot lines, including one blocked screenshot request, 2 view after.png, 3 finish_run, 4 the AI credits line.](../assets/workshop/03-build-map.webp){ width="940" loading="lazy" }
+![A first run's terminal trace with four numbered outlines: 1 the Playwright navigate and screenshot lines, 2 view after.png, 3 finish_run, 4 the AI credits line.](../assets/workshop/03-build-map.webp){ width="940" loading="lazy" }
 
-- ❶ **Browser steps**: Playwright MCP tools from the server that `mcp` starts. The guard blocked one screenshot request with the wrong arguments, and the model retried.
+- ❶ **Browser steps**: Playwright MCP tools from the server that `mcp` starts: open the page, then save `after.png`.
 - ❷ **`view after.png`**: the built-in tool, allowed through `tools`, shows the model the new screenshot.
 - ❸ **`finish_run`**: your app's tool, defined through `tools`. A successful call ends the turn.
 - ❹ **AI credits**: what this run used, against the cap from `execution`.
@@ -130,7 +136,7 @@ What each new option connects:
   the checked-in browser configuration and passes it no GitHub credentials.
 - **`permissions`** and **`hooks`**: the guard allows only the assigned URL
   and screenshot paths, rejects unrelated files and actions, and refuses
-  `finish_run` until the screenshots have been viewed.
+  `finish_run` until the model has viewed the new capture.
 - **`execution`**: an AI-credit cap, marked **Experimental** in SDK 2.0.4
   ("Limits applied to this session's current accounting window"). It is a
   soft cap: usage is checked after each model call, and once 10% or less

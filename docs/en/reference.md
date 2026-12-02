@@ -7,7 +7,7 @@
 | Option | Default | Meaning |
 | --- | --- | --- |
 | `url` | Required | A public `http://` or `https://` URL, or the local demo `http://127.0.0.1:8000/`. |
-| `--model NAME` | `claude-haiku-4.5` | A model with PNG and two-image support; see `--list-models`. |
+| `--model NAME` | `claude-haiku-4.5` | A vision model that accepts PNG screenshots; see `--list-models`. |
 | `--list-models` | Off | Sign in, print the account, and list compatible models. Sends no prompt. |
 | `--output DIR` | `.webwatch` | Where baselines, runs, and session journals go. |
 | `--timeout SECONDS` | `180` | The overall limit for one run. |
@@ -20,7 +20,7 @@
 | --- | --- |
 | `starter.py` | Your file: `TASK`, `allowed_tools()`, and `build_session()`. It reuses the runner in `watch.py`. |
 | `watch.py` | The reference solution and the command line: sign-in check, model choice, the run, the credits report, and publishing. |
-| `workshop_support.py` | Run folders and locking, `RunContext` (run context, MCP server, `finish_run`), `ToolGuard` (permissions and hooks), and report writing. |
+| `workshop_support.py` | Run folders and locking, `RunContext` (run context, MCP server, `finish_run`), `ToolGuard` (permissions and hooks), the joined `comparison.png`, and report writing. |
 | `playwright-mcp.config.json` | Chromium settings for Playwright MCP: headless, 1280 × 800, light color scheme, reduced motion, no inline images, WebMCP off. |
 | `demo/index.html` | The fixture page served by `npm run demo` (`demo/serve.mjs`) on `127.0.0.1:8000`. |
 | `sandbox_demo.py` | [Go further D](extensions/d-sandbox-commands.md): an agent with a shell, with and without the SDK's sandbox. |
@@ -37,6 +37,7 @@
     └── runs/<run-id>/
         ├── before.png            the previous screenshot (not on a first run)
         ├── after.png             this run's screenshot
+        ├── comparison.png        both side by side, the image the agent views (not on a first run)
         ├── outcome.json          the staged decision
         ├── snapshot.json         URL, capture time, image hash, status, session ID
         ├── report.md             only when the outcome is changed
@@ -66,7 +67,8 @@
 | `Not signed in to GitHub Copilot`, or `Signed in as` shows the wrong account | Use the [GitHub CLI fallback](getting-ready.md#if-the-codespace-token-is-refused) (Windows: [remove the variables](local-setup.md)), or set `COPILOT_GITHUB_TOKEN`. Then rerun the check with the same prefix: `env -u GITHUB_TOKEN -u GH_TOKEN python watch.py --list-models`. |
 | `gh auth login` says the `GITHUB_TOKEN` value is being used | Prefix the command with `env -u GITHUB_TOKEN -u GH_TOKEN`; on Windows, first run `Remove-Item Env:GITHUB_TOKEN, Env:GH_TOKEN -ErrorAction Ignore`. |
 | Model access fails | Choose an enabled model from `python watch.py --list-models` with `--model NAME`; resolve organization restrictions with your Copilot administrator. |
-| `Your account has no available PNG/two-image vision models.` | Enable a vision-capable model for your GitHub Copilot account, or ask your Copilot administrator to allow one. Then run `python watch.py --list-models` again. |
+| `Your account has no available vision models that accept PNG screenshots.` | Enable a vision-capable model for your GitHub Copilot account, or ask your Copilot administrator to allow one. Then run `python watch.py --list-models` again. |
+| `The joined screenshots exceed the image limit` | The page is too long for one image, even scaled down. Watch a shorter page. |
 | `starter.py: error: write your TASK in starter.py first` | Complete [lesson 01](lessons/01-give-a-goal.md), or run `python checkpoints/restore.py 01`. |
 | `NotImplementedError: Lesson 2: ...` or `Lesson 3: ...` | Complete that lesson, or restore its checkpoint. |
 | `net::ERR_CONNECTION_REFUSED` in the trace | The demo page is not being served. Run `npm run demo` in its own terminal from the repository root, then run again. |

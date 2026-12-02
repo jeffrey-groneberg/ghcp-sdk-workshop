@@ -84,8 +84,8 @@
    "page": "lessons/05-change-the-page.md",
    "width": 2048,
    "height": 1152,
-   "sha256": "19d9d0939f9e7697805d18b1a63b3537fa4bdaff4d8c4ed232f9d7e61d8fda5b",
-   "purpose": "finish_run stages status, summary, and changes; the run folder holds the five files; latest.json becomes the new baseline last.",
+   "sha256": "4e821d3824c17f4f66a3e0af92bd59bae31482af63db73d1e544b12c7e531906",
+   "purpose": "finish_run stages status, summary, and changes; the run folder holds the six files, including the comparison.png the agent viewed; latest.json becomes the new baseline last.",
    "required_labels": [
     "finish_run",
     "status",
@@ -95,6 +95,7 @@
     "run folder",
     "before.png",
     "after.png",
+    "comparison.png",
     "report.md",
     "outcome.json",
     "snapshot.json",
@@ -107,9 +108,24 @@
      "operation": "generate",
      "prompt": "prompts/run-artifacts-v1.txt",
      "png_sha256": "1cb59b0796d9e0b1ea6ffd55aab63a3a6d37591840f449f595b3f198fdef6f1d",
-     "verdict": "Accepted: the staged fields match FinishRunParams; the five run files match a changed run; latest.json is written last."
+     "verdict": "Superseded: correct for the five-file run folder of 2026-12-01; the runner now also writes comparison.png."
+    },
+    {
+     "operation": "edit",
+     "prompt": "prompts/run-artifacts-v2.txt",
+     "input_sha256": "1cb59b0796d9e0b1ea6ffd55aab63a3a6d37591840f449f595b3f198fdef6f1d",
+     "png_sha256": "9d334cd9958c0be254ab2cd8a4db7af99a01e05d04fee6877476dc065558f8c1",
+     "verdict": "Rejected: it added a file that does not exist, report.png, as a seventh row."
+    },
+    {
+     "operation": "edit",
+     "prompt": "prompts/run-artifacts-v3.txt",
+     "input_sha256": "9d334cd9958c0be254ab2cd8a4db7af99a01e05d04fee6877476dc065558f8c1",
+     "png_sha256": "2147315623b2a394db84427c348211f6441eccab0fc45d09c12d5c943b2bd2c2",
+     "verdict": "Accepted: the six run files match a changed run, comparison.png included; the invented report.png row is gone; latest.json is written last."
     }
-   ]
+   ],
+   "reviewed_on": "2026-12-02"
   },
   {
    "file": "sign-in.webp",

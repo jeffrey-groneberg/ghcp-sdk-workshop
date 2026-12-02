@@ -19,7 +19,7 @@
 | 01 | [给智能体一个目标](lessons/01-give-a-goal.md) | 模型收到的提示词。 | `TASK` | 10 分钟 |
 | 02 | [提供工具，而不是工作流](lessons/02-expose-tools.md) | 六项能力，别无其他。 | `allowed_tools()` | 10 分钟 |
 | 03 | [连接 SDK 会话](lessons/03-connect-the-session.md) | 你的第一次运行会记录一个基线。 | `build_session()` | 15 分钟 |
-| 04 | [观察完整的循环](lessons/04-observe-the-loop.md) | 智能体比较两张截图。 | 无需写代码 | 10 分钟 |
+| 04 | [观察完整的循环](lessons/04-observe-the-loop.md) | 智能体在一张图片中比较两次截图。 | 无需写代码 | 10 分钟 |
 | 05 | [修改文字和图片](lessons/05-change-the-page.md) | 一份附带证据的报告。 | 在 `demo/index.html` 中做两处修改 | 10 分钟 |
 | 06 | [回顾边界](lessons/06-review-the-boundaries.md) | 谁负责什么，以及有哪些限制。 | 无需写代码 | 5 分钟 |
 

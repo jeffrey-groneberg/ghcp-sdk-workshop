@@ -10,15 +10,16 @@ Codespace.
 | The model | Chooses each tool call, reads the screenshots, decides the outcome, and writes the observations. |
 | Playwright MCP | Runs the browser operations: navigate, snapshot, wait, and screenshot. |
 | The SDK runtime | Runs the agent loop inside your Python process, asks your handlers, and signs in through its credential order. |
-| Your application | Chooses the capabilities, checks every call, caps the cost, and writes the result. |
+| Your application | Chooses the capabilities, checks every call, joins the captures, caps the cost, and writes the result. |
 
 !!! question "Why does this split matter?"
 
     The model can be wrong, but it can only use the tools you allowed, on the
     URL and paths the guard approves, within the credit cap you set (a soft
     cap, see lesson 03). The guard lets the browser open only the assigned
-    URL, and lets `view` open only this run's `after.png` and the previous
-    `before.png`. You configure every boundary, and the guard is code you own.
+    URL, and lets `view` open one image per capture: `after.png` on a first
+    run, `comparison.png` after that. You configure every boundary, and the
+    guard is code you own.
 
 ## What it is not
 

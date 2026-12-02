@@ -356,7 +356,7 @@ A capture of what a lesson produces (a terminal trace, the first prompt, a repor
 - **Legend:** directly under the image, introduced by "**What you'll build.**" on exercise pages and "**What you'll see.**" on observation pages; one bullet per outline, in order: `- ❶ **Name**: what it shows and which option caused it.`
 - **Code labels:** a comment line `# ❶` (or `<!-- ❶ -->`, `// ❶`) directly above the code it labels. Both lines are highlighted, and every band starts at a label. The skeleton's `TODO 1` to `TODO 4` are plain digits and a separate list.
 - **Alt text:** names each numbered outline in words, so the marks never rely on color.
-- **Plain captures:** `05-image-change.webp` and `D-no-sandbox.webp` keep the frame without marks; report captures render `report.md` as a ruled Markdown page with framed screenshots.
+- **Plain captures:** `05-image-change.webp` and `D-no-sandbox.webp` keep the frame without marks; `04-comparison.webp` shows a recorded `comparison.png` exactly as the agent received it, in a 1 px Terminal Rule border with 8 px corners; report captures render `report.md` as a ruled Markdown page with framed screenshots.
 
 ### Walkthrough animation
 - **File:** `walkthrough.gif`, 880 by 620, 18 frames, about 27 seconds, looping, 128 colors without dithering and under 3 MiB (a test holds it between 15 and 35 seconds). It replays recorded lines at a compressed pace and ends on the report.

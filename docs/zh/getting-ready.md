@@ -17,7 +17,7 @@
 python watch.py --list-models
 ```
 
-第一行显示 SDK 登录所用的账号，例如 `Signed in as <your-login> (env)`。`(env)` 表示令牌来自环境变量，在 Codespace 中就是它的 `GITHUB_TOKEN`；改用下文的 GitHub CLI 备用方案后，这里会显示 `(gh-cli)`。下面的列表显示你的账号可以使用、并且支持 PNG 和双图输入的模型。这项检查不会运行智能体（agent），也不会发送提示词。
+第一行显示 SDK 登录所用的账号，例如 `Signed in as <your-login> (env)`。`(env)` 表示令牌来自环境变量，在 Codespace 中就是它的 `GITHUB_TOKEN`；改用下文的 GitHub CLI 备用方案后，这里会显示 `(gh-cli)`。下面的列表显示你的账号可以使用、并且接受 PNG 截图的视觉模型。这项检查不会运行智能体（agent），也不会发送提示词。
 
 工作坊使用 `claude-haiku-4.5`。如果列表中没有它，请选一个列出的模型，并在每条 `starter.py` 和 `watch.py` 命令中加上 `--model NAME`；这个模型消耗的 AI credits 会和本指南中的数字不同。
 

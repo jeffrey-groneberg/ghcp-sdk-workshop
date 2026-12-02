@@ -46,6 +46,10 @@
   ],
   "images": [
     {
+      "file": "04-comparison.webp",
+      "width": 982
+    },
+    {
       "file": "05-image-change.webp",
       "width": 1060
     },
@@ -59,8 +63,8 @@
     "width": 880,
     "height": 620,
     "frames": 18,
-    "duration_seconds": 27.15,
-    "bytes": 712483,
+    "duration_seconds": 26.64,
+    "bytes": 644715,
     "poster": "walkthrough-poster.webp"
   }
 }

@@ -46,7 +46,7 @@ npm run demo
 | --- | --- |
 | `starter.py` | **你的文件。**三个练习：目标、工具和会话。 |
 | `watch.py` | 已提供。完成后的监视器及其命令行；`starter.py` 复用它的运行器。 |
-| `workshop_support.py` | 已提供。运行文件夹、`finish_run` 工具、检查每次工具调用的守卫，以及安全的报告写入。 |
+| `workshop_support.py` | 已提供。运行文件夹、`finish_run` 工具、检查每次工具调用的守卫、把两次截图拼成一张的对比图，以及安全的报告写入。 |
 | `playwright-mcp.config.json` | 已提供。Playwright MCP 如何启动 Chromium：无头模式、1280 × 800、不内联图片。 |
 | `demo/index.html` | 你要监视和修改的页面。 |
 

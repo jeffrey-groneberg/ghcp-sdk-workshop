@@ -29,9 +29,9 @@ python watch.py --list-models
 The first line names the account the SDK signed in with, for example
 `Signed in as <your-login> (env)`. `(env)` means the token came from an
 environment variable, in a Codespace its `GITHUB_TOKEN`; after the GitHub CLI
-fallback below, it reads `(gh-cli)`. The list below it shows the models your
-account can use with PNG and two-image support. This check does not run the
-agent or send a prompt.
+fallback below, it reads `(gh-cli)`. The list below it shows the vision models
+your account can use with PNG screenshots. This check does not run the agent
+or send a prompt.
 
 The workshop uses `claude-haiku-4.5`. If it is not listed, pick a listed model
 and add `--model NAME` to every `starter.py` and `watch.py` command; its AI

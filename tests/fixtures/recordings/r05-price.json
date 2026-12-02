@@ -2,59 +2,59 @@
  "name": "r05-price",
  "command": "python starter.py http://127.0.0.1:8000/",
  "exit": 0,
- "duration": 22.504,
+ "duration": 22.145,
  "lines": [
   [
-   1.616,
+   1.599,
    "Signed in as jeffrey-groneberg (env)"
   ],
   [
-   9.449,
+   9.185,
    "[tool] playwright-browser_navigate"
   ],
   [
-   9.449,
-   "[blocked] view: Only the assigned before.png and after.png may be viewed."
+   9.186,
+   "[blocked] playwright-browser_take_screenshot: Navigate to the assigned page before taking a screenshot."
   ],
   [
-   12.822,
+   11.288,
+   "[blocked] view: View only comparison.png, which shows the previous and current captures side by side."
+  ],
+  [
+   12.577,
+   "[blocked] view: Capture after.png with Playwright before viewing it; the runner then builds comparison.png."
+  ],
+  [
+   14.433,
    "[tool] playwright-browser_take_screenshot"
   ],
   [
-   12.822,
-   "[tool] view before.png"
+   17.533,
+   "[tool] view comparison.png"
   ],
   [
-   15.652,
-   "[blocked] finish_run: Successfully view the current after.png before finishing."
-  ],
-  [
-   18.852,
-   "[tool] view after.png"
-  ],
-  [
-   21.298,
+   20.724,
    "[tool] finish_run"
   ],
   [
-   21.317,
-   "AI credits: 2.04 this run (cap 30)"
+   20.748,
+   "AI credits: 2.01 this run (cap 30)"
   ],
   [
-   21.317,
-   "Session journal: /workspaces/ghcp-sdk-workshop/.webwatch/copilot-home/session-state/0d17a472-f2cb-41fc-b922-c9057be266df/events.jsonl"
+   20.748,
+   "Session journal: /workspaces/ghcp-sdk-workshop/.webwatch/copilot-home/session-state/7abac51b-ea03-4107-9ac9-7c49e8c93147/events.jsonl"
   ],
   [
-   22.374,
+   21.819,
    "Outcome: changed"
   ],
   [
-   22.374,
-   "Artifacts: /workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/6991c34fb90d4b1eb070b2b4f3778739"
+   21.819,
+   "Artifacts: /workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/d7237f878de54702875ae12e6d4af678"
   ],
   [
-   22.375,
-   "Report: /workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/6991c34fb90d4b1eb070b2b4f3778739/report.md"
+   21.819,
+   "Report: /workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/d7237f878de54702875ae12e6d4af678/report.md"
   ]
  ]
 }

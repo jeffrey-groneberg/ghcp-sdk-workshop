@@ -1,7 +1,8 @@
 # Observe the complete loop
 
-Run the watcher again on the unchanged page. Now the agent has a previous
-screenshot: it inspects both images and decides `unchanged`.
+Run the watcher again on the unchanged page. Now there is a previous capture:
+the runner puts it beside the new one in a single image, and the agent
+compares the two and decides `unchanged`.
 
 ## How it works
 
@@ -18,13 +19,27 @@ model, until `finish_run` succeeds. The code around that call checks the
 sign-in, reports the cost, cleans up, and publishes the outcome. It never
 scripts the browsing.
 
+When the agent saves `after.png`, the runner joins it with the previous
+capture in `comparison.png`: the previous capture on the left, the new one on
+the right, under the labels **Before (previous capture)** and **After (current
+capture)**. The agent views only this image. Here is the one it received in our
+recorded unchanged run:
+
+![The comparison.png the agent viewed in the recorded unchanged run: a dark band with the labels Before (previous capture) on the left and After (current capture) on the right, above two identical captures of the Orbit demo page with $19 / month and the blue launch marker.](../assets/workshop/04-comparison.webp){ width="982" loading="lazy" }
+
+!!! question "Why one image instead of two?"
+
+    Some vision models accept only one image per prompt. One image that holds
+    both captures works with every vision model your account lists, and its
+    labels tell the model which capture is which.
+
 ## Build
 
 **What you'll see.**
 
-![A second run's terminal trace with four numbered outlines: 1 view before.png and view after.png, 2 Outcome: unchanged, 3 the AI credits line, 4 the session journal path.](../assets/workshop/04-build-map.webp){ width="940" loading="lazy" }
+![A second run's terminal trace with four numbered outlines: 1 view comparison.png, 2 Outcome: unchanged, 3 the AI credits line, 4 the session journal path.](../assets/workshop/04-build-map.webp){ width="940" loading="lazy" }
 
-- ❶ **Two `view` calls**: the agent looks at the previous screenshot and the new one.
+- ❶ **One `view` call**: `comparison.png`, with the previous capture and the new one side by side.
 - ❷ **`Outcome: unchanged`**: published by the runner after `finish_run` staged it.
 - ❸ **AI credits**: every run makes model requests, including an unchanged one.
 - ❹ **Session journal**: the runtime's own record of this turn.
@@ -50,8 +65,10 @@ result, report = run.publish()
 print(f"Outcome: {result.status}")
 ```
 
-The guard enforces this rule: `finish_run` fails until the model has viewed
-the current `after.png`, and `before.png` when there is one.
+The guard enforces this rule: here `view` may open only `comparison.png`, once
+per capture, and `finish_run` fails until the model has viewed it. In the
+picture, the `[blocked] view` line is this rule at work: the model first asked
+for another file, and the guard named `comparison.png`.
 
 ### 1. Run it again
 
@@ -93,8 +110,8 @@ order:
 
 The credits line comes from the session's usage metrics,
 `session.rpc.usage.get_metrics()`, an API group the 2.0.4 source marks
-experimental. In our recorded runs with `claude-haiku-4.5`, a run cost about
-2 to 3 AI credits.
+experimental. In our recorded runs, a run cost about 2 AI credits with
+`claude-haiku-4.5` and about 0.25 with `gpt-5.6-luna`.
 
 **Catch up:** run `python checkpoints/restore.py 03`, then run
 `python starter.py http://127.0.0.1:8000/` twice.

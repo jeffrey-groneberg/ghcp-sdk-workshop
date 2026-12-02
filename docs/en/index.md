@@ -26,7 +26,7 @@ solution. `checkpoints/` lets you catch up; `watch.py` is the finished watcher.
 | 01 | [Give the agent a goal](lessons/01-give-a-goal.md) | The prompt the model receives. | `TASK` | 10 min |
 | 02 | [Expose tools, not a workflow](lessons/02-expose-tools.md) | Six capabilities and nothing else. | `allowed_tools()` | 10 min |
 | 03 | [Connect the SDK session](lessons/03-connect-the-session.md) | Your first run records a baseline. | `build_session()` | 15 min |
-| 04 | [Observe the complete loop](lessons/04-observe-the-loop.md) | The agent compares two screenshots. | No code | 10 min |
+| 04 | [Observe the complete loop](lessons/04-observe-the-loop.md) | The agent compares both captures in one image. | No code | 10 min |
 | 05 | [Change text and image](lessons/05-change-the-page.md) | A report with the evidence. | Two edits in `demo/index.html` | 10 min |
 | 06 | [Review the boundaries](lessons/06-review-the-boundaries.md) | Who does what, and the limits. | No code | 5 min |
 

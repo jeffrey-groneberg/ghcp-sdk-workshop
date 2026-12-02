@@ -1,6 +1,7 @@
-# 2026-12-01 04:39:16 UTC, Codespace watcher-guide-captures-4q74vp76pxxwhq7p, Debian GNU/Linux 12 (bookworm), x86_64
-# head: aed8451 Update to Microsoft Copilot SDK 2.0.4 plus transferred starter.py, watch.py, checkpoints/
-# microsoft-copilot-sdk 2.0.4, @playwright/mcp 0.0.86
+# 2026-12-02 06:26:44 UTC, Codespace curly-halibut-779q5j9wjgpp2rrgj, Debian GNU/Linux 12 (bookworm), x86_64
+# head: 8d8d5e7 Join both screenshots into one image so any vision model works
+# microsoft-copilot-sdk 2.0.4, pillow 13.0.0, @playwright/mcp 0.0.86
 # variables set (values never printed): GITHUB_TOKEN=yes GH_TOKEN=no COPILOT_GITHUB_TOKEN=no
+# The recordings above used claude-haiku-4.5. A one-image model (gpt-5.6-luna) ran the same flow in that Codespace: baseline, unchanged, price, color, and three --remember runs, all correct.
 # Go further D recordings (d1-sandbox, d2-no-sandbox): 2026-12-01 05:23:49 UTC, Debian GNU/Linux 12 (bookworm), kernel 6.8.0-1070-azure, x86_64
 # Codespace watcher-sandbox-check, dev container securityOpt: seccomp=unconfined, apparmor=unconfined, systempaths=unconfined; bubblewrap 0.8.0

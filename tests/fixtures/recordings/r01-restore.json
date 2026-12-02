@@ -2,15 +2,15 @@
  "name": "r01-restore",
  "command": "python checkpoints/restore.py 03",
  "exit": 0,
- "duration": 0.05,
+ "duration": 0.035,
  "lines": [
   [
-   0.044,
+   0.028,
    "starter.py now matches checkpoint 03-session."
   ],
   [
-   0.044,
-   "Your previous file is in .checkpoint-backups/20261201-043920/; `python checkpoints/restore.py undo` brings it back."
+   0.028,
+   "Your previous file is in .checkpoint-backups/20261202-062648/; `python checkpoints/restore.py undo` brings it back."
   ]
  ]
 }

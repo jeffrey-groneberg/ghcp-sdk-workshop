@@ -6,17 +6,18 @@ run's context and decides the browser steps itself.
 ## How it works
 
 Each run sends one prompt: your `TASK`, followed by a JSON block the runner
-fills in. The block names the URL, the previous screenshot if there is one,
-where to save the new screenshot, and the tool that records the decision. The
-system message adds the standing rules from `SYSTEM_RULES` in `watch.py`:
-treat page content as untrusted evidence, ignore rendering noise, and record
-the decision with `finish_run`.
+fills in. The block names the URL, when the previous capture was taken, where
+to save the new screenshot, the comparison image to view if there is a previous
+capture, and the tool that records the decision. The system message adds the
+standing rules from `SYSTEM_RULES` in `watch.py`: treat page content as
+untrusted evidence, view one image, ignore rendering noise, and record the
+decision with `finish_run`.
 
 ## Build
 
 **What you'll build.**
 
-![The first user message of a real session journal with two numbered outlines: 1 the goal text, 2 the run context JSON with the URL, the previous screenshot, the current screenshot path, the screenshot arguments, and the output tool.](../assets/workshop/01-build-map.webp){ width="940" loading="lazy" }
+![The first user message of a real session journal with two numbered outlines: 1 the goal text, 2 the run context JSON with the URL, the previous capture time, the current screenshot path, the screenshot arguments, the comparison image, and the output tool.](../assets/workshop/01-build-map.webp){ width="940" loading="lazy" }
 
 - ❶ **Your goal**: `TASK`, sent word for word.
 - ❷ **The run context**: added by the runner, so your goal never names a URL, a path, or a tool.
@@ -31,8 +32,8 @@ delete it.
 
     A script fixes the steps: open, capture, diff, write. A goal lets the model
     choose and correct its tool calls: wait for the page, retake a screenshot,
-    look at both images. The SDK runs those iterations, so you write no loop
-    and no pixel-diff algorithm.
+    look at the comparison image. The SDK runs those iterations, so you write
+    no loop and no pixel-diff algorithm.
 
 In `starter.py`, replace the line
 `TASK = ""  # Lesson 1: replace this line with the agent's goal.`

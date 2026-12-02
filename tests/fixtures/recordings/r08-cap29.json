@@ -2,74 +2,74 @@
  "name": "r08-cap29",
  "command": "python starter.py http://127.0.0.1:8000/ --max-credits 29",
  "exit": 1,
- "duration": 4.314,
+ "duration": 3.701,
  "lines": [
   [
-   1.741,
+   1.671,
    "Signed in as jeffrey-groneberg (env)"
   ],
   [
-   3.176,
+   2.396,
    "JsonRpcClient.request JSON-RPC request finished"
   ],
   [
-   3.176,
+   2.396,
    "Traceback (most recent call last):"
   ],
   [
-   3.176,
+   2.396,
    "  File \"/workspaces/ghcp-sdk-workshop/.venv/lib/python3.12/site-packages/copilot/_jsonrpc.py\", line 314, in request"
   ],
   [
-   3.176,
+   2.396,
    "    result = await future"
   ],
   [
-   3.176,
+   2.396,
    "             ^^^^^^^^^^^^"
   ],
   [
-   3.176,
+   2.396,
    "copilot._jsonrpc.JsonRpcError: JSON-RPC Error -32603: Request session.create failed with message: session construction failed: GenericFailure, Minimum session limit is 30 AI credits."
   ],
   [
-   3.182,
+   2.405,
    "CopilotClient.create_session failed"
   ],
   [
-   3.182,
+   2.405,
    "Traceback (most recent call last):"
   ],
   [
-   3.182,
+   2.405,
    "  File \"/workspaces/ghcp-sdk-workshop/.venv/lib/python3.12/site-packages/copilot/client.py\", line 4480, in create_session"
   ],
   [
-   3.182,
+   2.405,
    "    response = await rpc_client.request("
   ],
   [
-   3.182,
+   2.405,
    "               ^^^^^^^^^^^^^^^^^^^^^^^^^"
   ],
   [
-   3.182,
+   2.405,
    "  File \"/workspaces/ghcp-sdk-workshop/.venv/lib/python3.12/site-packages/copilot/_jsonrpc.py\", line 314, in request"
   ],
   [
-   3.182,
+   2.405,
    "    result = await future"
   ],
   [
-   3.182,
+   2.405,
    "             ^^^^^^^^^^^^"
   ],
   [
-   3.182,
+   2.405,
    "copilot._jsonrpc.JsonRpcError: JSON-RPC Error -32603: Request session.create failed with message: session construction failed: GenericFailure, Minimum session limit is 30 AI credits."
   ],
   [
-   4.187,
+   3.409,
    "Error: JSON-RPC Error -32603: Request session.create failed with message: session construction failed: GenericFailure, Minimum session limit is 30 AI credits."
   ]
  ]

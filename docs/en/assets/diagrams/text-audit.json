@@ -44,7 +44,7 @@
   },
   {
    "file": "run-artifacts.webp",
-   "sha256": "19d9d0939f9e7697805d18b1a63b3537fa4bdaff4d8c4ed232f9d7e61d8fda5b",
+   "sha256": "4e821d3824c17f4f66a3e0af92bd59bae31482af63db73d1e544b12c7e531906",
    "width": 2048,
    "height": 1152,
    "observed_lines": [
@@ -56,13 +56,15 @@
     "run folder",
     "before.png",
     "after.png",
+    "comparison.png",
     "report.md",
     "outcome.json",
     "snapshot.json",
     "then",
     "latest.json",
     "new baseline"
-   ]
+   ],
+   "reviewed_on": "2026-12-02"
   },
   {
    "file": "sign-in.webp",

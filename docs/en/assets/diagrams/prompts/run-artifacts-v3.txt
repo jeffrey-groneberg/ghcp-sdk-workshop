@@ -1,0 +1,5 @@
+Remove the row labeled "report.png" from the column inside the "run folder": delete its file icon and its label completely. Move the rows below it up, so the six remaining rows are evenly spaced in this exact order: "before.png", "after.png", "comparison.png", "report.md", "outcome.json", "snapshot.json".
+
+Shorten the folder outline so it fits these six rows with comfortable, even margins, and center the folder vertically so its middle lines up with the "Your code" box and the arrows.
+
+Keep everything else exactly as it is: the card labeled "finish_run" with "status", "summary", and "changes"; the box labeled "Your code"; the thick indigo arrows; the arrow labeled "then"; the file labeled "latest.json" with the indigo tag "new baseline"; the colors, the white background, and the landscape framing. Every label exactly as written and spelled, each appearing only once. Sharp, readable text. No new labels, icons, or decorations.

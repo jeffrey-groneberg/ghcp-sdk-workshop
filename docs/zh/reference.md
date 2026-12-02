@@ -7,7 +7,7 @@
 | 选项 | 默认值 | 含义 |
 | --- | --- | --- |
 | `url` | 必填 | 一个公开的 `http://` 或 `https://` URL，或者本地演示页面 `http://127.0.0.1:8000/`。 |
-| `--model NAME` | `claude-haiku-4.5` | 支持 PNG 和双图输入的模型；参见 `--list-models`。 |
+| `--model NAME` | `claude-haiku-4.5` | 接受 PNG 截图的视觉模型；参见 `--list-models`。 |
 | `--list-models` | 关闭 | 登录，打印账号，并列出兼容的模型。不发送提示词。 |
 | `--output DIR` | `.webwatch` | 基线、运行记录和会话日志的存放位置。 |
 | `--timeout SECONDS` | `180` | 单次运行的总时限。 |
@@ -20,7 +20,7 @@
 | --- | --- |
 | `starter.py` | 你的文件：`TASK`、`allowed_tools()` 和 `build_session()`。它复用 `watch.py` 中的运行器。 |
 | `watch.py` | 参考实现和命令行：登录检查、模型选择、运行、AI credits 报告和发布。 |
-| `workshop_support.py` | 运行文件夹和加锁、`RunContext`（运行上下文、MCP 服务器、`finish_run`）、`ToolGuard`（权限和钩子），以及报告写入。 |
+| `workshop_support.py` | 运行文件夹和加锁、`RunContext`（运行上下文、MCP 服务器、`finish_run`）、`ToolGuard`（权限和钩子）、拼接而成的 `comparison.png`，以及报告写入。 |
 | `playwright-mcp.config.json` | Playwright MCP 的 Chromium 设置：无头模式、1280 × 800、浅色配色、减少动效、不内联图片、关闭 WebMCP。 |
 | `demo/index.html` | 由 `npm run demo`（`demo/serve.mjs`）在 `127.0.0.1:8000` 上提供的固定测试页面。 |
 | `sandbox_demo.py` | [进阶 D](extensions/d-sandbox-commands.md)：一个带 shell 的智能体（agent），分别在启用和不启用 SDK 沙箱的情况下运行。 |
@@ -37,6 +37,7 @@
     └── runs/<run-id>/
         ├── before.png            the previous screenshot (not on a first run)
         ├── after.png             this run's screenshot
+        ├── comparison.png        both side by side, the image the agent views (not on a first run)
         ├── outcome.json          the staged decision
         ├── snapshot.json         URL, capture time, image hash, status, session ID
         ├── report.md             only when the outcome is changed
@@ -66,7 +67,8 @@
 | 出现 `Not signed in to GitHub Copilot`，或者 `Signed in as` 显示的账号不对 | 使用 [GitHub CLI 备用方案](getting-ready.md#if-the-codespace-token-is-refused)（Windows：[移除这两个变量](local-setup.md)），或者设置 `COPILOT_GITHUB_TOKEN`。然后带上同样的前缀重新运行检查：`env -u GITHUB_TOKEN -u GH_TOKEN python watch.py --list-models`。 |
 | `gh auth login` 提示正在使用 `GITHUB_TOKEN` 的值 | 在命令前加上 `env -u GITHUB_TOKEN -u GH_TOKEN`；在 Windows 上，先运行 `Remove-Item Env:GITHUB_TOKEN, Env:GH_TOKEN -ErrorAction Ignore`。 |
 | 无法访问模型 | 从 `python watch.py --list-models` 中选择一个已启用的模型，并用 `--model NAME` 指定；组织层面的限制请联系你的 Copilot 管理员解决。 |
-| `Your account has no available PNG/two-image vision models.` | 为你的 GitHub Copilot 账号启用一个支持视觉的模型，或者请你的 Copilot 管理员允许使用一个。然后再次运行 `python watch.py --list-models`。 |
+| `Your account has no available vision models that accept PNG screenshots.` | 为你的 GitHub Copilot 账号启用一个支持视觉的模型，或者请你的 Copilot 管理员允许使用一个。然后再次运行 `python watch.py --list-models`。 |
+| `The joined screenshots exceed the image limit` | 页面太长，即使缩小也放不进一张图片。请监视一个更短的页面。 |
 | `starter.py: error: write your TASK in starter.py first` | 完成[第 01 课](lessons/01-give-a-goal.md)，或者运行 `python checkpoints/restore.py 01`。 |
 | `NotImplementedError: Lesson 2: ...` 或 `Lesson 3: ...` | 完成对应的课程，或者恢复它的检查点。 |
 | 跟踪输出中出现 `net::ERR_CONNECTION_REFUSED` | 演示页面的服务没有运行。在仓库根目录下单独开一个终端运行 `npm run demo`，然后再运行一次。 |

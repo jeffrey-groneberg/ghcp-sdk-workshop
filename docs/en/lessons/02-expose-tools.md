@@ -23,9 +23,10 @@ allow-list, so no ambient shell, file-editing, or web tools slip in.
 
 `browser_snapshot` returns an accessibility snapshot, **not an image**. The
 MCP configuration also turns off inline screenshot images, so the model sees
-pixels only through `view` on the saved PNG files, including the previous
-run's. It also turns off tools that a visited page could register through the
-experimental WebMCP browser API.
+pixels only through `view`: the new screenshot on a first run, and after that
+one image that joins the previous and the current capture (lesson 04). It also
+turns off tools that a visited page could register through the experimental
+WebMCP browser API.
 
 ## Build
 
@@ -55,7 +56,7 @@ line, with a function that follows this contract:
 
 | Capability | Provider | Purpose |
 | --- | --- | --- |
-| `view` | Built-in runtime tool | Give the model the pixels of the saved before and after images. |
+| `view` | Built-in runtime tool | Give the model the pixels: `after.png` on a first run, then `comparison.png` with both captures side by side. |
 | `finish_run` | Your application (`workshop_support.py`) | Stage the decision and observations for a safe local write. |
 | `browser_navigate`, `browser_snapshot`, `browser_wait_for` | Playwright MCP | Open the page, read its structure, and wait if needed. |
 | `browser_take_screenshot` | Playwright MCP | Save a full-page PNG. |
@@ -102,7 +103,7 @@ shell access.
 
 - **Take away the eyes.** Remove `.add_builtin("view")` and run the check:
   five lines. This agent could capture the page but never see it, and the
-  guard refuses `finish_run` until the screenshots were viewed. Put it back.
+  guard refuses `finish_run` until the new capture was viewed. Put it back.
 - **See what you left out.** Compare `MCP_TOOLS` with the
   [tools in the Playwright MCP README](https://github.com/microsoft/playwright-mcp/blob/v0.0.86/README.md):
   you opted into four.
