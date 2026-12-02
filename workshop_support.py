@@ -16,6 +16,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from io import BytesIO
 from pathlib import Path
 from typing import Annotated, Literal
 from urllib.parse import urlsplit, urlunsplit
@@ -42,6 +43,7 @@ from copilot.session_events import (
     PermissionRequestRead,
     PermissionRequestUrl,
 )
+from PIL import Image, ImageDraw, ImageFont
 from pydantic import (
     AwareDatetime,
     BaseModel,
@@ -61,6 +63,12 @@ MCP_TOOLS = [
 MAX_IMAGE_BYTES = 3 * 1024 * 1024
 MAX_TOOL_CALLS = 24
 MAX_AI_CREDITS = 30.0  # The smallest session limit the runtime accepts.
+# comparison.png: the runner's labels and frame, in a color no demo page uses.
+COMPARISON_LABELS = ("Before (previous capture)", "After (current capture)")
+COMPARISON_BAND = 64
+COMPARISON_GAP = 16
+COMPARISON_GROUND = (36, 41, 47)
+COMPARISON_MAX_PIXELS = 40_000_000
 SIGN_IN = (
     "In a Codespace, its own GITHUB_TOKEN signs you in. Otherwise, or if that is refused, "
     "sign in with the GitHub CLI and run the watcher without other tokens: "
@@ -144,16 +152,56 @@ def markdown_text(value: str) -> str:
     return re.sub(r"([\\`*_\[\]{}()#!|$])", r"\\\1", text)
 
 
-def atomic_write(path: Path, content: str) -> None:
+def atomic_write(path: Path, content: str | bytes) -> None:
     temporary = path.with_name(f".{path.name}-{uuid4().hex}.tmp")
     try:
-        with temporary.open("x", encoding="utf-8") as stream:
+        with (temporary.open("xb") if isinstance(content, bytes) else temporary.open("x", encoding="utf-8")) as stream:
             stream.write(content)
             stream.flush()
             os.fsync(stream.fileno())
         temporary.replace(path)
     finally:
         temporary.unlink(missing_ok=True)
+
+
+def stitch_screenshots(before: Path, after: Path, target: Path, limit: int = MAX_IMAGE_BYTES) -> None:
+    """Join the previous and current captures side by side, labelled, in one PNG.
+
+    The agent compares both in this one image, so a model that accepts a single image
+    per prompt works too. A very long page is scaled down to fit the image limit.
+    """
+    try:
+        with Image.open(before) as left, Image.open(after) as right:
+            captures = [left.convert("RGB"), right.convert("RGB")]
+    except (OSError, Image.DecompressionBombError) as error:
+        raise WorkshopError(f"The screenshots could not be joined: {error}") from error
+    font = ImageFont.load_default(size=28)
+    pixels = (sum(capture.width for capture in captures) + COMPARISON_GAP) * (
+        COMPARISON_BAND + max(capture.height for capture in captures)
+    )
+    scale = min(1.0, math.sqrt(COMPARISON_MAX_PIXELS / pixels))
+    while scale >= 0.1:
+        sizes = [(max(1, round(c.width * scale)), max(1, round(c.height * scale))) for c in captures]
+        canvas = Image.new(
+            "RGB",
+            (sizes[0][0] + COMPARISON_GAP + sizes[1][0], COMPARISON_BAND + max(h for _, h in sizes)),
+            COMPARISON_GROUND,
+        )
+        draw = ImageDraw.Draw(canvas)
+        x = 0
+        for capture, size, label in zip(captures, sizes, COMPARISON_LABELS):
+            canvas.paste(capture if size == capture.size else capture.resize(size, Image.Resampling.LANCZOS),
+                         (x, COMPARISON_BAND))
+            _, top, _, bottom = draw.textbbox((0, 0), label, font=font)
+            draw.text((x + 16, (COMPARISON_BAND - top - bottom) // 2), label, fill="white", font=font)
+            x += size[0] + COMPARISON_GAP
+        buffer = BytesIO()
+        canvas.save(buffer, format="PNG")
+        if buffer.tell() <= limit:
+            atomic_write(target, buffer.getvalue())
+            return
+        scale *= 0.8
+    raise WorkshopError("The joined screenshots exceed the image limit. Use a shorter page.")
 
 
 @dataclass
@@ -181,15 +229,24 @@ class RunContext:
     def before(self) -> Path:
         return self.directory / "before.png"
 
+    @property
+    def comparison(self) -> Path:
+        return self.directory / "comparison.png"
+
+    @property
+    def image_to_view(self) -> Path:
+        """The one image the agent views: after.png on a first run, comparison.png otherwise."""
+        return self.comparison if self.previous else self.after
+
     def context(self) -> dict[str, object]:
         return {
             "url": self.url,
-            "previous_screenshot": str(self.before) if self.previous else None,
             "previous_capture": self.previous.captured_at.isoformat() if self.previous else None,
             "current_screenshot": str(self.after),
             "screenshot_arguments": {
                 "filename": str(self.after), "fullPage": True, "type": "png", "scale": "css",
             },
+            "comparison_screenshot": str(self.comparison) if self.previous else None,
             "output_tool": "finish_run",
         }
 
@@ -218,12 +275,11 @@ class RunContext:
             raise WorkshopError(self.fatal_error)
         if not self.navigated or self.captured_at is None:
             raise WorkshopError("Navigate to the page and successfully capture it before finishing.")
-        expected = [self.after, self.before] if self.previous else [self.after]
-        for path in expected:
-            if self.inspected.get(path.name) != image_digest(path, self.image_limit):
-                raise WorkshopError(f"Successfully view the current {path.name} before finishing.")
+        image = self.image_to_view
+        if self.inspected.get(image.name) != image_digest(image, self.image_limit):
+            raise WorkshopError(f"Successfully view the current {image.name} before finishing.")
         if (result.status == "baseline") != (self.previous is None):
-            raise WorkshopError("Use baseline only for a first run; otherwise compare with before.png.")
+            raise WorkshopError("Use baseline only for a first run; otherwise compare the captures in comparison.png.")
         if (result.status == "changed") != bool(result.changes):
             raise WorkshopError("Provide observations for changed, and an empty changes list otherwise.")
 
@@ -370,15 +426,16 @@ class ToolGuard:
                 raise WorkshopError("Use the documented view options: path, view_range, forceReadLargeFiles.")
             if "forceReadLargeFiles" in args and not isinstance(args["forceReadLargeFiles"], bool):
                 raise WorkshopError("forceReadLargeFiles must be a boolean.")
-            allowed = {self.run.after}
-            if self.run.previous:
-                allowed.add(self.run.before)
-            if self.resolve_path(args.get("path")) not in allowed:
-                raise WorkshopError("Only the assigned before.png and after.png may be viewed.")
             path = self.resolve_path(args.get("path"))
-            if path == self.run.after and self.run.captured_at is None:
-                raise WorkshopError("Capture after.png with Playwright before viewing it.")
-            image_digest(path, self.run.image_limit)
+            image = self.run.image_to_view
+            if path != image:
+                raise WorkshopError(f"View only {image.name}" + (
+                    ", which shows the previous and current captures side by side." if self.run.previous else "."))
+            if self.run.captured_at is None:
+                raise WorkshopError("Capture after.png with Playwright before viewing it" + (
+                    "; the runner then builds comparison.png." if self.run.previous else "."))
+            if self.run.inspected.get(path.name) == image_digest(path, self.run.image_limit):
+                raise WorkshopError(f"{path.name} is already in this conversation. Decide and call finish_run.")
         elif name == "playwright-browser_navigate":
             if set(args) != {"url"} or not isinstance(args["url"], str):
                 raise WorkshopError("Navigation requires the assigned URL.")
@@ -424,7 +481,7 @@ class ToolGuard:
             self.run.navigated = False
         if name in {"playwright-browser_navigate", "playwright-browser_take_screenshot"}:
             self.run.captured_at = None
-            self.run.inspected.pop("after.png", None)
+            self.run.inspected.clear()
         label = f"{name} {Path(data['toolArgs']['path']).name}" if name == "view" else name
         print(f"[tool] {label}", flush=True)
         return {}
@@ -436,6 +493,8 @@ class ToolGuard:
                 self.run.navigated = True
             elif name == "playwright-browser_take_screenshot":
                 image_digest(self.run.after, self.run.image_limit)
+                if self.run.previous:
+                    stitch_screenshots(self.run.before, self.run.after, self.run.comparison, self.run.image_limit)
                 self.run.captured_at = datetime.now(UTC)
             elif name == "view":
                 path = self.resolve_path(data["toolArgs"].get("path"))

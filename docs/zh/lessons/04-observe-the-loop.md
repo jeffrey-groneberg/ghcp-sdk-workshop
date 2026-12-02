@@ -25,9 +25,10 @@ await session.send_and_wait(prompt, timeout=args.timeout)
 
 本课不需要编写代码。编号标出了生成每个部分的代码行：
 
-```text title="watch.py（节选）" hl_lines="1 2"
+```text title="watch.py（节选）" hl_lines="1 2 3"
 # ❶
-Inspect the saved current PNG with view, and inspect the previous PNG when one exists.
+On a first run, view the saved current PNG. Otherwise view comparison_screenshot once: after
+your capture, the runner places the previous capture (left) beside the current one (right).
 ```
 
 ```python title="watch.py（节选）" hl_lines="1 2 4 5 7 8 9"

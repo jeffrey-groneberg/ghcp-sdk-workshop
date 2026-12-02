@@ -32,9 +32,10 @@ scripts the browsing.
 Nothing to write in this lesson. The numbers mark the lines that produce each
 part:
 
-```text title="watch.py (excerpt)" hl_lines="1 2"
+```text title="watch.py (excerpt)" hl_lines="1 2 3"
 # ❶
-Inspect the saved current PNG with view, and inspect the previous PNG when one exists.
+On a first run, view the saved current PNG. Otherwise view comparison_screenshot once: after
+your capture, the runner places the previous capture (left) beside the current one (right).
 ```
 
 ```python title="watch.py (excerpt)" hl_lines="1 2 4 5 7 8 9"

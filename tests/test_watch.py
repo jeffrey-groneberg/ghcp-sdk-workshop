@@ -2,6 +2,7 @@ import argparse
 import asyncio
 import io
 import json
+import os
 import re
 import struct
 import sys
@@ -16,10 +17,14 @@ from unittest.mock import AsyncMock, patch
 from copilot import ModelPolicyState, ToolInvocation
 from copilot.rpc import PermissionDecisionApproveOnce, PermissionDecisionReject
 from copilot.session_events import PermissionRequestMcp, PermissionRequestRead
+from PIL import Image
 from pydantic import ValidationError
 
 import watch
 from workshop_support import (
+    COMPARISON_BAND,
+    COMPARISON_GAP,
+    COMPARISON_GROUND,
     MCP_TOOLS,
     FinishRunParams,
     ToolGuard,
@@ -28,6 +33,7 @@ from workshop_support import (
     image_digest,
     normalize_url,
     open_run,
+    stitch_screenshots,
 )
 
 URL = "http://127.0.0.1:8000/"
@@ -49,22 +55,26 @@ def event(name, args):
     return {"toolName": name, "toolArgs": args, "toolResult": {}}
 
 
-def capture_and_inspect(run, color=(20, 40, 60)):
+def capture(run, color=(20, 40, 60)):
     guard = ToolGuard(run)
     navigate = event("playwright-browser_navigate", {"url": run.url})
     assert guard.before(navigate, {}) == {}
     guard.after(navigate, {})
-    capture = event(
+    screenshot = event(
         "playwright-browser_take_screenshot",
         {"filename": "after.png", "fullPage": True, "type": "png", "scale": "css"},
     )
-    assert guard.before(capture, {}) == {}
+    assert guard.before(screenshot, {}) == {}
     run.after.write_bytes(png(color))
-    assert guard.after(capture, {}) == {}
-    for path in ([run.before, run.after] if run.previous else [run.after]):
-        view = event("view", {"path": str(path)})
-        assert guard.before(view, {}) == {}
-        assert guard.after(view, {}) == {}
+    assert guard.after(screenshot, {}) == {}
+    return guard
+
+
+def capture_and_inspect(run, color=(20, 40, 60)):
+    guard = capture(run, color)
+    view = event("view", {"path": str(run.image_to_view)})
+    assert guard.before(view, {}) == {}
+    assert guard.after(view, {}) == {}
     return guard
 
 
@@ -167,7 +177,7 @@ class WatchTests(unittest.TestCase):
             self.assertIn("A visible update.", body)
             self.assertNotIn("<script>", body)
             self.assertNotIn("![untrusted]", body)
-            for filename in ("before.png", "after.png"):
+            for filename in ("before.png", "after.png", "comparison.png"):
                 self.assertTrue((report.parent / filename).is_file())
 
     def test_output_tool_is_invoked_and_cannot_finalize_twice(self):
@@ -196,13 +206,63 @@ class WatchTests(unittest.TestCase):
             with self.assertRaisesRegex(WorkshopError, "view"):
                 run.validate_result(result)
 
-    def test_comparison_requires_both_images(self):
+    def test_comparison_run_requires_viewing_the_joined_image(self):
         self.baseline()
         with open_run(URL, self.output) as run:
             capture_and_inspect(run)
-            run.inspected.pop("before.png")
-            with self.assertRaisesRegex(WorkshopError, "before.png"):
+            run.inspected.pop("comparison.png")
+            with self.assertRaisesRegex(WorkshopError, "comparison.png"):
                 run.validate_result(FinishRunParams(status="unchanged", summary="Same page."))
+
+    def test_agent_views_one_image_per_capture(self):
+        with open_run(URL, self.output) as run:
+            self.assertIsNone(run.context()["comparison_screenshot"])
+            guard = capture(run)
+            self.assertEqual(guard.before(event("view", {"path": str(run.comparison)}), {})["permissionDecision"], "deny")
+            capture_and_inspect(run)
+            again = guard.before(event("view", {"path": str(run.after)}), {})
+            self.assertIn("already in this conversation", again["permissionDecisionReason"])
+            asyncio.run(finish(run, "baseline"))
+            run.publish()
+        with open_run(URL, self.output) as run:
+            self.assertEqual(run.context()["comparison_screenshot"], str(run.comparison))
+            self.assertNotIn("previous_screenshot", run.context())
+            early = ToolGuard(run).before(event("view", {"path": str(run.comparison)}), {})
+            self.assertIn("Capture after.png", early["permissionDecisionReason"])
+            guard = capture(run, (90, 50, 10))
+            for path in (run.before, run.after):
+                with self.subTest(path=path.name):
+                    denied = guard.before(event("view", {"path": str(path)}), {})
+                    self.assertIn("View only comparison.png", denied["permissionDecisionReason"])
+            capture_and_inspect(run, (90, 50, 10))
+            self.assertIn("comparison.png", run.inspected)
+            self.assertNotIn("after.png", run.inspected)
+
+    def test_comparison_joins_previous_left_and_current_right(self):
+        folder = Path(self.temporary)
+        Image.new("RGB", (40, 30), (255, 0, 0)).save(folder / "before.png")
+        Image.new("RGB", (40, 50), (0, 0, 255)).save(folder / "after.png")
+        target = folder / "comparison.png"
+        stitch_screenshots(folder / "before.png", folder / "after.png", target)
+        image_digest(target)
+        with Image.open(target) as joined:
+            self.assertEqual(joined.size, (40 + COMPARISON_GAP + 40, COMPARISON_BAND + 50))
+            self.assertEqual(joined.getpixel((20, COMPARISON_BAND + 10)), (255, 0, 0))
+            self.assertEqual(joined.getpixel((40 + COMPARISON_GAP + 20, COMPARISON_BAND + 10)), (0, 0, 255))
+            self.assertEqual(joined.getpixel((40 + COMPARISON_GAP // 2, COMPARISON_BAND + 10)), COMPARISON_GROUND)
+            self.assertEqual(joined.getpixel((20, COMPARISON_BAND + 40)), COMPARISON_GROUND)
+
+    def test_comparison_shrinks_to_the_image_limit(self):
+        folder = Path(self.temporary)
+        for name in ("before.png", "after.png"):
+            Image.frombytes("RGB", (400, 300), os.urandom(400 * 300 * 3)).save(folder / name)
+        target = folder / "comparison.png"
+        stitch_screenshots(folder / "before.png", folder / "after.png", target, limit=250_000)
+        self.assertLessEqual(target.stat().st_size, 250_000)
+        with Image.open(target) as joined:
+            self.assertLess(joined.width, 400 + COMPARISON_GAP + 400)
+        with self.assertRaisesRegex(WorkshopError, "image limit"):
+            stitch_screenshots(folder / "before.png", folder / "after.png", target, limit=1_000)
 
     def test_changed_requires_observations_and_cannot_be_first_run(self):
         with open_run(URL, self.output) as run:
@@ -327,7 +387,7 @@ class WatchTests(unittest.TestCase):
 
     def test_native_view_large_file_flag_does_not_bypass_image_limits(self):
         with open_run(URL, self.output) as run:
-            guard = capture_and_inspect(run)
+            guard = capture(run)
             args = {"path": str(run.after), "forceReadLargeFiles": True}
             guard.check("view", args)
             with self.assertRaisesRegex(WorkshopError, "boolean"):
@@ -338,7 +398,7 @@ class WatchTests(unittest.TestCase):
 
     def test_permissions_accept_actual_runtime_mcp_name_and_deny_other_reads(self):
         with open_run(URL, self.output) as run:
-            guard = capture_and_inspect(run)
+            guard = capture(run)
             for name in ("browser_navigate", "playwright-browser_navigate"):
                 request = PermissionRequestMcp(
                     read_only=False, server_name="playwright", tool_name=name,
@@ -354,7 +414,7 @@ class WatchTests(unittest.TestCase):
 
     def test_tool_budget_prevents_publication(self):
         with open_run(URL, self.output) as run:
-            capture_and_inspect(run)
+            capture(run)
             guard = ToolGuard(run, max_calls=1)
             data = event("view", {"path": str(run.after)})
             self.assertEqual(guard.before(data, {}), {})
@@ -379,12 +439,13 @@ class WatchTests(unittest.TestCase):
         self.assertEqual([model.id for model in models], ["test"])
         self.assertIn("Signed in as octocat (env)", errors.getvalue())
 
-    def test_model_filter_requires_enabled_png_vision_with_two_images(self):
+    def test_model_filter_requires_enabled_png_vision(self):
         self.assertTrue(watch.comparison_model(vision_model()))
         self.assertTrue(watch.comparison_model(vision_model(state=None)))
+        self.assertTrue(watch.comparison_model(vision_model(images=1)))
         for model in (
             vision_model(state=ModelPolicyState.DISABLED),
-            vision_model(images=1),
+            vision_model(images=0),
             vision_model(media=("image/jpeg",)),
             vision_model(vision=False),
         ):
