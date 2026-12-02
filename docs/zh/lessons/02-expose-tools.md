@@ -8,17 +8,21 @@
 
 ## 工作原理 { #how-it-works }
 
-SDK 区分三类工具：运行时内置工具（例如 `view`）、来自 MCP 服务器的工具，以及你的应用定义的工具。`ToolSet` 为每个工具标明来源：`add_builtin("view")`、`add_custom("finish_run")` 和 `add_mcp("playwright-browser_navigate")`，其中 `playwright` 是 MCP 服务器在你的会话中的名称。`workshop_support.py` 中的 `MCP_TOOLS` 列出了这四个浏览器工具，服务器本身也只启用这四个工具。
+SDK 区分三类工具：运行时内置工具（例如 `view`）、来自 MCP 服务器的工具，以及你的应用定义的工具。`ToolSet` 为每个工具标明来源：`add_builtin("view")`、`add_custom("finish_run")` 和 `add_mcp("web-browser_navigate")`，其中 `web` 是你的会话给 Playwright MCP 服务器起的名称。`workshop_support.py` 中的 `MCP_TOOLS` 列出了这四个浏览器工具，服务器本身也只启用这四个工具。
 
 在 SDK 2.0 中，处于 `mode="empty"` 的客户端会拒绝创建没有允许列表的会话，因此环境中现成的 shell、文件编辑或网络工具都不会混进来。
 
 `browser_snapshot` 返回的是无障碍快照，**不是图片**。MCP 配置还关闭了内联截图图片，因此模型只能通过 `view` 看到像素：第一次运行时是新截图，之后是一张把上一次截图和本次截图拼在一起的图片（第 04 课）。它还关闭了被访问的页面可能通过实验性的 WebMCP 浏览器 API 注册的工具。
 
+!!! question "为什么服务器叫 `web`，而不是 `playwright`？"
+
+    在 SDK 2.0.4 中，运行时会特殊处理名称恰好为 `playwright-browser_take_screenshot` 的工具：即使关闭了内联图片，它也会把保存的 PNG 附加到模型的输入中。这会绕过 `view`，给模型多发一张图片。把服务器命名为 `web`，`view` 就仍然是像素到达模型的唯一途径。
+
 ## 构建 { #build }
 
 **你将构建的内容。**
 
-![允许列表检查的终端输出，带有三个编号框：1 builtin:view，2 custom:finish_run，3 四个 mcp:playwright 浏览器工具。](../assets/workshop/02-build-map.webp){ width="940" loading="lazy" }
+![允许列表检查的终端输出，带有三个编号框：1 builtin:view，2 custom:finish_run，3 四个 mcp:web 浏览器工具。](../assets/workshop/02-build-map.webp){ width="940" loading="lazy" }
 
 - ❶ **`builtin:view`**：让模型看到已保存的截图。
 - ❷ **`custom:finish_run`**：你的应用中用来记录决定的工具。
@@ -45,7 +49,7 @@ SDK 区分三类工具：运行时内置工具（例如 `view`）、来自 MCP �
 def allowed_tools() -> ToolSet:
     allowed = ToolSet()
     # TODO 1: add the built-in "view" tool and the custom "finish_run" tool.
-    # TODO 2: for each name in MCP_TOOLS, add the MCP tool f"playwright-{name}".
+    # TODO 2: for each name in MCP_TOOLS, add the MCP tool f"web-{name}".
     return allowed
 ```
 
@@ -61,7 +65,7 @@ def allowed_tools() -> ToolSet:
         allowed = ToolSet().add_builtin("view").add_custom("finish_run")
         # ❸
         for name in MCP_TOOLS:
-            allowed.add_mcp(f"playwright-{name}")
+            allowed.add_mcp(f"web-{name}")
         return allowed
     ```
 

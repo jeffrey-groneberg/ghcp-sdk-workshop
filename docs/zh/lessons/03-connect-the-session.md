@@ -4,18 +4,21 @@
 
 ## 工作原理 { #how-it-works }
 
-SDK 2.0 把相关的会话选项归为一组，例如 `tools`、`mcp` 和 `permissions`。你的会话设置八个选项：
+SDK 2.0 把相关的会话选项归为一组，例如 `tools`、`mcp` 和 `permissions`。你的会话设置九个选项：
 
 | 选项 | 值 | 作用 |
 | --- | --- | --- |
 | `model` | `model` | 通过 `--model` 选择的模型（默认为 `claude-haiku-4.5`）。 |
+| `inference` | `{"allow_multiple_tool_calls": False}` | 要求模型每次响应只请求一个工具调用。 |
 | `working_directory` | `str(run.directory)` | 本次运行的文件夹，截图会保存在这里。 |
 | `system_message` | `{"mode": "append", "content": SYSTEM_RULES}` | 把常设规则追加到 SDK 的系统提示词中。 |
 | `tools` | `available_tools`、`definitions` | 第 02 课中的允许列表，以及你的应用中 `finish_run` 的定义。 |
-| `mcp` | `{"servers": {"playwright": ...}}` | 为这个会话启动已安装的 Playwright MCP 服务器。 |
+| `mcp` | `{"servers": {"web": ...}}` | 为这个会话启动已安装的 Playwright MCP 服务器。 |
 | `permissions` | `{"on_request": guard.permission}` | 在本次运行的范围内决定每一个权限请求。 |
 | `hooks` | `{"handlers": guard.hooks()}` | 在每次工具调用运行之前检查它，并记录它产生的结果。 |
 | `execution` | `{"limits": {"max_ai_credits": ...}}` | 限制这个会话可以使用的 AI credits（AI 积分）。 |
+
+SDK 的默认系统提示词要求模型把相互独立的工具调用放在同一次响应中批量发出。而这个监视器的步骤彼此依赖：先打开页面，再截图，然后查看图片。所以 `inference` 要求模型一次只发一个调用。这只是给模型提供方的提示，不是保证，守卫仍然会检查每一次调用。
 
 `watch.py` 每次运行都会创建一次客户端：
 
@@ -53,9 +56,9 @@ SDK 2.0 没有默认模式。`mode="empty"` 只启用每个会话明确选用的
 
 | | |
 | --- | --- |
-| 返回值 | 带有上述八个选项的 `await client.create_session(...)` |
+| 返回值 | 带有上述九个选项的 `await client.create_session(...)` |
 | `tools` | `{"available_tools": allowed_tools(), "definitions": [run.finish_tool()]}` |
-| `mcp` | 一个名为 `playwright` 的服务器：`run.mcp_server()` |
+| `mcp` | 一个名为 `web` 的服务器：`run.mcp_server()` |
 | `permissions` | 把 `guard.permission` 作为 `on_request` 处理程序 |
 | `hooks` | 把 `guard.hooks()` 作为 `handlers` |
 | `execution` | 一个 `limits` 条目，其中 `max_ai_credits` 设为 `run.max_ai_credits` |
@@ -66,10 +69,11 @@ async def build_session(
 ) -> CopilotSession:
     return await client.create_session(
         model=model,
+        inference={"allow_multiple_tool_calls": False},
         working_directory=str(run.directory),
         system_message={"mode": "append", "content": SYSTEM_RULES},
         # TODO 1: tools: your allow-list, and run.finish_tool() as a definition
-        # TODO 2: mcp: one server named "playwright" from run.mcp_server()
+        # TODO 2: mcp: one server named "web" from run.mcp_server()
         # TODO 3: permissions and hooks from the guard
         # TODO 4: execution: limit the session to run.max_ai_credits
     )
@@ -81,18 +85,19 @@ async def build_session(
 
 ??? success "参考答案"
 
-    ```python title="starter.py" hl_lines="8 9 10 11 14 15"
+    ```python title="starter.py" hl_lines="9 10 11 12 15 16"
     async def build_session(
         client: CopilotClient, run: RunContext, guard: ToolGuard, model: str
     ) -> CopilotSession:
         return await client.create_session(
             model=model,
+            inference={"allow_multiple_tool_calls": False},
             working_directory=str(run.directory),
             system_message={"mode": "append", "content": SYSTEM_RULES},
             # ❷ ❸
             tools={"available_tools": allowed_tools(), "definitions": [run.finish_tool()]},
             # ❶
-            mcp={"servers": {"playwright": run.mcp_server()}},
+            mcp={"servers": {"web": run.mcp_server()}},
             permissions={"on_request": guard.permission},
             hooks={"handlers": guard.hooks()},
             # ❹

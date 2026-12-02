@@ -6,18 +6,25 @@ session, then run your watcher for the first time. It records a baseline.
 ## How it works
 
 SDK 2.0 groups related session options, such as `tools`, `mcp`, and
-`permissions`. Your session sets eight options:
+`permissions`. Your session sets nine options:
 
 | Option | Value | Effect |
 | --- | --- | --- |
 | `model` | `model` | The model chosen with `--model` (default `claude-haiku-4.5`). |
+| `inference` | `{"allow_multiple_tool_calls": False}` | Asks the model for one tool call per response. |
 | `working_directory` | `str(run.directory)` | This run's folder, where the screenshots land. |
 | `system_message` | `{"mode": "append", "content": SYSTEM_RULES}` | Adds the standing rules to the SDK's system prompt. |
 | `tools` | `available_tools`, `definitions` | The allow-list from lesson 02, and the definition of your app's `finish_run`. |
-| `mcp` | `{"servers": {"playwright": ...}}` | Starts the installed Playwright MCP server for this session. |
+| `mcp` | `{"servers": {"web": ...}}` | Starts the installed Playwright MCP server for this session. |
 | `permissions` | `{"on_request": guard.permission}` | Decides each permission request inside this run's scope. |
 | `hooks` | `{"handlers": guard.hooks()}` | Checks every tool call before it runs and records what it produced. |
 | `execution` | `{"limits": {"max_ai_credits": ...}}` | Caps the AI credits this session may use. |
+
+The SDK's default system prompt asks models to batch independent tool calls
+in one response. This watcher's steps depend on each other: open the page,
+then capture it, then view the image. So `inference` asks for one call at a
+time. It is a hint to the model provider, not a guarantee, and the guard still
+checks every call.
 
 `watch.py` creates the client once per run:
 
@@ -74,9 +81,9 @@ one that follows this contract:
 
 | | |
 | --- | --- |
-| Returns | `await client.create_session(...)` with the eight options above |
+| Returns | `await client.create_session(...)` with the nine options above |
 | `tools` | `{"available_tools": allowed_tools(), "definitions": [run.finish_tool()]}` |
-| `mcp` | One server named `playwright`: `run.mcp_server()` |
+| `mcp` | One server named `web`: `run.mcp_server()` |
 | `permissions` | `guard.permission` as the `on_request` handler |
 | `hooks` | `guard.hooks()` as the `handlers` |
 | `execution` | A `limits` entry with `max_ai_credits` set to `run.max_ai_credits` |
@@ -87,10 +94,11 @@ async def build_session(
 ) -> CopilotSession:
     return await client.create_session(
         model=model,
+        inference={"allow_multiple_tool_calls": False},
         working_directory=str(run.directory),
         system_message={"mode": "append", "content": SYSTEM_RULES},
         # TODO 1: tools: your allow-list, and run.finish_tool() as a definition
-        # TODO 2: mcp: one server named "playwright" from run.mcp_server()
+        # TODO 2: mcp: one server named "web" from run.mcp_server()
         # TODO 3: permissions and hooks from the guard
         # TODO 4: execution: limit the session to run.max_ai_credits
     )
@@ -105,18 +113,19 @@ async def build_session(
 
 ??? success "Reference solution"
 
-    ```python title="starter.py" hl_lines="8 9 10 11 14 15"
+    ```python title="starter.py" hl_lines="9 10 11 12 15 16"
     async def build_session(
         client: CopilotClient, run: RunContext, guard: ToolGuard, model: str
     ) -> CopilotSession:
         return await client.create_session(
             model=model,
+            inference={"allow_multiple_tool_calls": False},
             working_directory=str(run.directory),
             system_message={"mode": "append", "content": SYSTEM_RULES},
             # ❷ ❸
             tools={"available_tools": allowed_tools(), "definitions": [run.finish_tool()]},
             # ❶
-            mcp={"servers": {"playwright": run.mcp_server()}},
+            mcp={"servers": {"web": run.mcp_server()}},
             permissions={"on_request": guard.permission},
             hooks={"handlers": guard.hooks()},
             # ❹

@@ -436,12 +436,12 @@ class ToolGuard:
                     "; the runner then builds comparison.png." if self.run.previous else "."))
             if self.run.inspected.get(path.name) == image_digest(path, self.run.image_limit):
                 raise WorkshopError(f"{path.name} is already in this conversation. Decide and call finish_run.")
-        elif name == "playwright-browser_navigate":
+        elif name == "web-browser_navigate":
             if set(args) != {"url"} or not isinstance(args["url"], str):
                 raise WorkshopError("Navigation requires the assigned URL.")
             if normalize_url(args["url"]) != self.run.url:
                 raise WorkshopError("Navigation is restricted to the assigned URL.")
-        elif name == "playwright-browser_take_screenshot":
+        elif name == "web-browser_take_screenshot":
             if not self.run.navigated:
                 raise WorkshopError("Navigate to the assigned page before taking a screenshot.")
             if (
@@ -452,10 +452,10 @@ class ToolGuard:
                 or args.get("scale") != "css"
             ):
                 raise WorkshopError("Save only after.png with fullPage=true, type=png, and scale=css.")
-        elif name == "playwright-browser_snapshot":
+        elif name == "web-browser_snapshot":
             if set(args) - {"target", "depth", "boxes"}:
                 raise WorkshopError("Return the page snapshot inline; do not write another file.")
-        elif name == "playwright-browser_wait_for":
+        elif name == "web-browser_wait_for":
             if not args or set(args) - {"text", "textGone", "time"}:
                 raise WorkshopError("Wait for page text or a short duration.")
             delay = args.get("time", 0)
@@ -477,9 +477,9 @@ class ToolGuard:
         except (WorkshopError, ValidationError, OSError) as error:
             print(f"[blocked] {name}: {error}", file=sys.stderr, flush=True)
             return {"permissionDecision": "deny", "permissionDecisionReason": str(error)}
-        if name == "playwright-browser_navigate":
+        if name == "web-browser_navigate":
             self.run.navigated = False
-        if name in {"playwright-browser_navigate", "playwright-browser_take_screenshot"}:
+        if name in {"web-browser_navigate", "web-browser_take_screenshot"}:
             self.run.captured_at = None
             self.run.inspected.clear()
         label = f"{name} {Path(data['toolArgs']['path']).name}" if name == "view" else name
@@ -489,9 +489,9 @@ class ToolGuard:
     def after(self, data: PostToolUseHookInput, _context: object) -> PostToolUseHookOutput:
         name = data["toolName"]
         try:
-            if name == "playwright-browser_navigate":
+            if name == "web-browser_navigate":
                 self.run.navigated = True
-            elif name == "playwright-browser_take_screenshot":
+            elif name == "web-browser_take_screenshot":
                 image_digest(self.run.after, self.run.image_limit)
                 if self.run.previous:
                     stitch_screenshots(self.run.before, self.run.after, self.run.comparison, self.run.image_limit)
@@ -518,11 +518,11 @@ class ToolGuard:
         try:
             if isinstance(request, PermissionRequestRead):
                 self.check("view", {"path": request.path})
-            elif isinstance(request, PermissionRequestMcp) and request.server_name == "playwright":
-                name = request.tool_name.removeprefix("playwright-")
+            elif isinstance(request, PermissionRequestMcp) and request.server_name == "web":
+                name = request.tool_name.removeprefix("web-")
                 if name not in MCP_TOOLS:
                     raise WorkshopError("This MCP tool is not enabled for the workshop.")
-                self.check(f"playwright-{name}", request.args)
+                self.check(f"web-{name}", request.args)
             elif isinstance(request, PermissionRequestCustomTool):
                 self.check(request.tool_name, request.args)
             elif isinstance(request, PermissionRequestUrl) and normalize_url(request.url) == self.run.url:

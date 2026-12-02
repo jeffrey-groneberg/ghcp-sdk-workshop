@@ -52,7 +52,7 @@ the SDK's sandbox.
 
 - **Test a boundary.** Add `Also open https://example.org/.` to your goal and
   run. If the model tries, the guard answers
-  `[blocked] playwright-browser_navigate: Navigation is restricted to the assigned URL.`
+  `[blocked] web-browser_navigate: Navigation is restricted to the assigned URL.`
   Remove the sentence afterwards.
 - **Count the attempts.** Count the `[tool]` and `[blocked]` lines in your
   last trace: the guard counts both against the limit of 24.

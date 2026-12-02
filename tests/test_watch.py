@@ -57,11 +57,11 @@ def event(name, args):
 
 def capture(run, color=(20, 40, 60)):
     guard = ToolGuard(run)
-    navigate = event("playwright-browser_navigate", {"url": run.url})
+    navigate = event("web-browser_navigate", {"url": run.url})
     assert guard.before(navigate, {}) == {}
     guard.after(navigate, {})
     screenshot = event(
-        "playwright-browser_take_screenshot",
+        "web-browser_take_screenshot",
         {"filename": "after.png", "fullPage": True, "type": "png", "scale": "css"},
     )
     assert guard.before(screenshot, {}) == {}
@@ -297,7 +297,7 @@ class WatchTests(unittest.TestCase):
         with open_run(URL, self.output) as run:
             guard = capture_and_inspect(run)
             data = event(
-                "playwright-browser_take_screenshot",
+                "web-browser_take_screenshot",
                 {"filename": "after.png", "fullPage": True, "scale": "css"},
             )
             guard.before(data, {})
@@ -360,13 +360,13 @@ class WatchTests(unittest.TestCase):
                 ("view", {"path": "../secret.png"}),
                 ("view", {"path": str(run.directory)}),
                 ("view", "after.png"),
-                ("playwright-browser_navigate", {"url": "https://invalid.example/"}),
-                ("playwright-browser_snapshot", {"filename": "../snapshot.md"}),
-                ("playwright-browser_take_screenshot", {"filename": "../after.png", "fullPage": True, "scale": "css"}),
-                ("playwright-browser_take_screenshot", {"filename": "after.png", "scale": "css"}),
-                ("playwright-browser_wait_for", {"time": 1000}),
-                ("playwright-browser_wait_for", {"time": float("nan")}),
-                ("playwright-browser_click", {"target": "button"}),
+                ("web-browser_navigate", {"url": "https://invalid.example/"}),
+                ("web-browser_snapshot", {"filename": "../snapshot.md"}),
+                ("web-browser_take_screenshot", {"filename": "../after.png", "fullPage": True, "scale": "css"}),
+                ("web-browser_take_screenshot", {"filename": "after.png", "scale": "css"}),
+                ("web-browser_wait_for", {"time": 1000}),
+                ("web-browser_wait_for", {"time": float("nan")}),
+                ("web-browser_click", {"target": "button"}),
                 ("bash", {"command": "anything"}),
             ]
             for name, args in cases:
@@ -399,9 +399,9 @@ class WatchTests(unittest.TestCase):
     def test_permissions_accept_actual_runtime_mcp_name_and_deny_other_reads(self):
         with open_run(URL, self.output) as run:
             guard = capture(run)
-            for name in ("browser_navigate", "playwright-browser_navigate"):
+            for name in ("browser_navigate", "web-browser_navigate"):
                 request = PermissionRequestMcp(
-                    read_only=False, server_name="playwright", tool_name=name,
+                    read_only=False, server_name="web", tool_name=name,
                     tool_title="Navigate", args={"url": URL},
                 )
                 self.assertIsInstance(guard.permission(request, {}), PermissionDecisionApproveOnce)
@@ -465,17 +465,21 @@ class WatchTests(unittest.TestCase):
             options = client.create_session.call_args.kwargs
             self.assertEqual(
                 set(options["tools"]["available_tools"].to_list()),
-                {"builtin:view", "custom:finish_run", *[f"mcp:playwright-{name}" for name in MCP_TOOLS]},
+                {"builtin:view", "custom:finish_run", *[f"mcp:web-{name}" for name in MCP_TOOLS]},
             )
             self.assertEqual(options["tools"]["definitions"][0].name, "finish_run")
             self.assertTrue(options["tools"]["definitions"][0].is_terminal)
-            server = options["mcp"]["servers"]["playwright"]
+            server = options["mcp"]["servers"]["web"]
             self.assertEqual(server["tools"], MCP_TOOLS)
             self.assertEqual(server["working_directory"], str(run.directory))
             self.assertTrue(Path(server["args"][0]).is_file())
             self.assertEqual(options["permissions"]["on_request"], guard.permission)
             self.assertEqual(options["hooks"]["handlers"].keys(), guard.hooks().keys())
             self.assertEqual(options["execution"]["limits"]["max_ai_credits"], run.max_ai_credits)
+            self.assertEqual(options["inference"], {"allow_multiple_tool_calls": False})
+            # The runtime attaches the PNG of a tool named playwright-browser_take_screenshot to the
+            # model's input, so the server must not be called "playwright": view stays the only eyes.
+            self.assertEqual(set(options["mcp"]["servers"]), {"web"})
 
     def test_remember_resumes_the_previous_session_by_id(self):
         with open_run(URL, self.output) as run:

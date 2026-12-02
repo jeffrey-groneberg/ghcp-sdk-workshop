@@ -60,16 +60,20 @@ async def build_session(
 ) -> CopilotSession:
     allowed = ToolSet().add_builtin("view").add_custom("finish_run")
     for name in MCP_TOOLS:
-        allowed.add_mcp(f"playwright-{name}")
+        allowed.add_mcp(f"web-{name}")
     open_session = client.create_session
     if run.resume_session_id:  # Stretch A (--remember): continue this page's earlier session.
         open_session = partial(client.resume_session, run.resume_session_id)
     return await open_session(
         model=model,
+        # One tool call per response: each step needs the result of the one before.
+        inference={"allow_multiple_tool_calls": False},
         working_directory=str(run.directory),
         system_message={"mode": "append", "content": SYSTEM_RULES},
         tools={"available_tools": allowed, "definitions": [run.finish_tool()]},
-        mcp={"servers": {"playwright": run.mcp_server()}},
+        # Not "playwright": the runtime attaches the PNG of a tool named exactly
+        # playwright-browser_take_screenshot to the model's input, bypassing view.
+        mcp={"servers": {"web": run.mcp_server()}},
         permissions={"on_request": guard.permission},
         hooks={"handlers": guard.hooks()},
         execution={"limits": {"max_ai_credits": run.max_ai_credits}},

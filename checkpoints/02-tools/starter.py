@@ -19,7 +19,7 @@ TASK = (
 def allowed_tools() -> ToolSet:
     allowed = ToolSet().add_builtin("view").add_custom("finish_run")
     for name in MCP_TOOLS:
-        allowed.add_mcp(f"playwright-{name}")
+        allowed.add_mcp(f"web-{name}")
     return allowed
 
 

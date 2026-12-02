@@ -19,7 +19,7 @@ TASK = (
 def allowed_tools() -> ToolSet:
     allowed = ToolSet().add_builtin("view").add_custom("finish_run")
     for name in MCP_TOOLS:
-        allowed.add_mcp(f"playwright-{name}")
+        allowed.add_mcp(f"web-{name}")
     return allowed
 
 
@@ -28,10 +28,11 @@ async def build_session(
 ) -> CopilotSession:
     return await client.create_session(
         model=model,
+        inference={"allow_multiple_tool_calls": False},
         working_directory=str(run.directory),
         system_message={"mode": "append", "content": SYSTEM_RULES},
         tools={"available_tools": allowed_tools(), "definitions": [run.finish_tool()]},
-        mcp={"servers": {"playwright": run.mcp_server()}},
+        mcp={"servers": {"web": run.mcp_server()}},
         permissions={"on_request": guard.permission},
         hooks={"handlers": guard.hooks()},
         execution={"limits": {"max_ai_credits": run.max_ai_credits}},

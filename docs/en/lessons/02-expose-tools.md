@@ -13,8 +13,8 @@ Nothing else exists for it: no shell, no file editing, no web fetch.
 The SDK distinguishes three kinds of tools: built-in runtime tools such as
 `view`, tools from MCP servers, and tools your application defines. A
 `ToolSet` names each one with its source: `add_builtin("view")`,
-`add_custom("finish_run")`, and `add_mcp("playwright-browser_navigate")`,
-where `playwright` is the MCP server's name in your session. `MCP_TOOLS` in
+`add_custom("finish_run")`, and `add_mcp("web-browser_navigate")`, where
+`web` is the name your session gives the Playwright MCP server. `MCP_TOOLS` in
 `workshop_support.py` lists the four browser tools, and the server itself
 starts with only those four.
 
@@ -28,11 +28,19 @@ one image that joins the previous and the current capture (lesson 04). It also
 turns off tools that a visited page could register through the experimental
 WebMCP browser API.
 
+!!! question "Why is the server called `web`, not `playwright`?"
+
+    In SDK 2.0.4, the runtime treats a tool named exactly
+    `playwright-browser_take_screenshot` specially: it attaches the saved PNG
+    to the model's input, even with inline images turned off. That would bypass
+    `view` and send the model a second image. Naming the server `web` keeps
+    `view` the only way pixels reach the model.
+
 ## Build
 
 **What you'll build.**
 
-![Terminal output of the allow-list check with three numbered outlines: 1 builtin:view, 2 custom:finish_run, 3 the four mcp:playwright browser tools.](../assets/workshop/02-build-map.webp){ width="940" loading="lazy" }
+![Terminal output of the allow-list check with three numbered outlines: 1 builtin:view, 2 custom:finish_run, 3 the four mcp:web browser tools.](../assets/workshop/02-build-map.webp){ width="940" loading="lazy" }
 
 - ❶ **`builtin:view`**: lets the model see the saved screenshots.
 - ❷ **`custom:finish_run`**: your app's tool for the decision.
@@ -65,7 +73,7 @@ line, with a function that follows this contract:
 def allowed_tools() -> ToolSet:
     allowed = ToolSet()
     # TODO 1: add the built-in "view" tool and the custom "finish_run" tool.
-    # TODO 2: for each name in MCP_TOOLS, add the MCP tool f"playwright-{name}".
+    # TODO 2: for each name in MCP_TOOLS, add the MCP tool f"web-{name}".
     return allowed
 ```
 
@@ -82,7 +90,7 @@ def allowed_tools() -> ToolSet:
         allowed = ToolSet().add_builtin("view").add_custom("finish_run")
         # ❸
         for name in MCP_TOOLS:
-            allowed.add_mcp(f"playwright-{name}")
+            allowed.add_mcp(f"web-{name}")
         return allowed
     ```
 

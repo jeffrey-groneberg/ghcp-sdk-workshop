@@ -34,7 +34,7 @@
 
 ## 试一试 { #try-one }
 
-- **测试一条边界。**在目标中加上 `Also open https://example.org/.`，然后运行。如果模型尝试打开这个网址，守卫会回应 `[blocked] playwright-browser_navigate: Navigation is restricted to the assigned URL.`。试完之后删掉这句话。
+- **测试一条边界。**在目标中加上 `Also open https://example.org/.`，然后运行。如果模型尝试打开这个网址，守卫会回应 `[blocked] web-browser_navigate: Navigation is restricted to the assigned URL.`。试完之后删掉这句话。
 - **数一数尝试次数。**统计你上一次跟踪输出中的 `[tool]` 行和 `[blocked]` 行：守卫会把这两种都计入 24 次的限制。
 
 提前完成了？继续学习[进阶](../extensions/a-remember-earlier-runs.md)内容。

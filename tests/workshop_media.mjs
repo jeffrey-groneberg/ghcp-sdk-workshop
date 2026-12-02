@@ -332,10 +332,10 @@ try {
   await capture(browser, terminalMap("02-build-map", runRows("r02-tools"), [
     { groups: [["builtin:view"]] },
     { groups: [["custom:finish_run"]] },
-    { groups: [["mcp:playwright-browser_navigate", "mcp:playwright-browser_take_screenshot"]] },
+    { groups: [["mcp:web-browser_navigate", "mcp:web-browser_take_screenshot"]] },
   ]));
   await capture(browser, terminalMap("03-build-map", runRows("r03-baseline"), [
-    { groups: [["[tool] playwright-browser_navigate", "[tool] playwright-browser_take_screenshot"]] },
+    { groups: [["[tool] web-browser_navigate", "[tool] web-browser_take_screenshot"]] },
     { groups: [["[tool] view after.png"]] },
     { groups: [["[tool] finish_run"]] },
     { groups: [["AI credits:"]] },
