@@ -1,7 +1,7 @@
 {
   "status": "changed",
-  "summary": "The Starter plan price has changed from $19/month to $29/month. All other elements remain unchanged.",
+  "summary": "The Starter plan price has been updated from $19/month to $29/month on the Orbit landing page.",
   "changes": [
-    "The Starter plan pricing has changed from $19 / month to $29 / month"
+    "Starter plan price changed from $19/month to $29/month"
   ]
 }

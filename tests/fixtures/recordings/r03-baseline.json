@@ -2,47 +2,43 @@
  "name": "r03-baseline",
  "command": "python starter.py http://127.0.0.1:8000/",
  "exit": 0,
- "duration": 24.538,
+ "duration": 15.436,
  "lines": [
   [
-   2.138,
+   1.406,
    "Signed in as jeffrey-groneberg (env)"
   ],
   [
-   8.777,
-   "[tool] playwright-browser_navigate"
+   7.703,
+   "[tool] web-browser_navigate"
   ],
   [
-   15.046,
-   "[tool] playwright-browser_take_screenshot"
+   9.954,
+   "[tool] web-browser_take_screenshot"
   ],
   [
-   17.934,
-   "[blocked] finish_run: Successfully view the current after.png before finishing."
-  ],
-  [
-   20.689,
+   11.614,
    "[tool] view after.png"
   ],
   [
-   22.974,
+   14.266,
    "[tool] finish_run"
   ],
   [
-   23.005,
-   "AI credits: 1.77 this run (cap 30)"
+   14.28,
+   "AI credits: 1.33 this run (cap 30)"
   ],
   [
-   23.005,
-   "Session journal: /workspaces/ghcp-sdk-workshop/.webwatch/copilot-home/session-state/3c751d9a-27ba-47b7-ac62-76ba2e48e003/events.jsonl"
+   14.28,
+   "Session journal: /workspaces/ghcp-sdk-workshop/.webwatch/copilot-home/session-state/1062c3d7-6f29-4c67-9755-41598b2d43ad/events.jsonl"
   ],
   [
-   24.15,
+   15.328,
    "Outcome: baseline"
   ],
   [
-   24.15,
-   "Artifacts: /workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/7a7acad34489431ab1917eb7afaad752"
+   15.328,
+   "Artifacts: /workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/07b3916cd7414f388b1a975531e4a4e6"
   ]
  ]
 }

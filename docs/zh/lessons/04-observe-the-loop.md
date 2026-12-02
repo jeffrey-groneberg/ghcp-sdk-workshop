@@ -51,7 +51,7 @@ result, report = run.publish()
 print(f"Outcome: {result.status}")
 ```
 
-守卫会强制执行这条规则：这里 `view` 只能打开 `comparison.png`，每次截图只能查看一次；在模型查看它之前，`finish_run` 都会失败。图中的 `[blocked] view` 一行就是这条规则在起作用：模型先请求了另一个文件，守卫指明要查看 `comparison.png`。
+守卫会强制执行这条规则：这里 `view` 只能打开 `comparison.png`，每次截图只能查看一次；在模型查看它之前，`finish_run` 都会失败。如果模型请求了另一个文件，会出现一行 `[blocked] view`，指明要查看 `comparison.png`，模型随后会重试。
 
 ### 1. 再运行一次 { #1-run-it-again }
 
@@ -85,7 +85,7 @@ python starter.py http://127.0.0.1:8000/
 | `external_tool.requested`、`external_tool.completed` | `finish_run`，它在监视器自己的进程中运行。 |
 | `session.usage_record` | 每次模型调用的用量。 |
 
-AI credits 行来自会话的用量指标 `session.rpc.usage.get_metrics()`，2.0.4 源码把这个 API 组标记为实验性。在我们录制的运行中，使用 `claude-haiku-4.5` 时一次运行大约花费 2 个 AI credits，使用 `gpt-5.6-luna` 时大约花费 0.25 个。
+AI credits 行来自会话的用量指标 `session.rpc.usage.get_metrics()`，2.0.4 源码把这个 API 组标记为实验性。在我们录制的运行中，使用 `claude-haiku-4.5` 时一次运行大约花费 1.4 个 AI credits，使用 `gpt-5.6-luna` 时大约花费 0.2 个。
 
 **赶上进度：**运行 `python checkpoints/restore.py 03`，然后运行两次 `python starter.py http://127.0.0.1:8000/`。
 

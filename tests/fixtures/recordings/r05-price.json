@@ -2,59 +2,51 @@
  "name": "r05-price",
  "command": "python starter.py http://127.0.0.1:8000/",
  "exit": 0,
- "duration": 22.145,
+ "duration": 16.004,
  "lines": [
   [
-   1.599,
+   1.41,
    "Signed in as jeffrey-groneberg (env)"
   ],
   [
-   9.185,
-   "[tool] playwright-browser_navigate"
+   7.045,
+   "[tool] web-browser_navigate"
   ],
   [
-   9.186,
-   "[blocked] playwright-browser_take_screenshot: Navigate to the assigned page before taking a screenshot."
+   9.319,
+   "[tool] web-browser_take_screenshot"
   ],
   [
-   11.288,
+   10.859,
    "[blocked] view: View only comparison.png, which shows the previous and current captures side by side."
   ],
   [
-   12.577,
-   "[blocked] view: Capture after.png with Playwright before viewing it; the runner then builds comparison.png."
-  ],
-  [
-   14.433,
-   "[tool] playwright-browser_take_screenshot"
-  ],
-  [
-   17.533,
+   12.146,
    "[tool] view comparison.png"
   ],
   [
-   20.724,
+   14.826,
    "[tool] finish_run"
   ],
   [
-   20.748,
-   "AI credits: 2.01 this run (cap 30)"
+   14.844,
+   "AI credits: 1.44 this run (cap 30)"
   ],
   [
-   20.748,
-   "Session journal: /workspaces/ghcp-sdk-workshop/.webwatch/copilot-home/session-state/7abac51b-ea03-4107-9ac9-7c49e8c93147/events.jsonl"
+   14.844,
+   "Session journal: /workspaces/ghcp-sdk-workshop/.webwatch/copilot-home/session-state/cf116165-d225-4531-a77e-d0581c0c1750/events.jsonl"
   ],
   [
-   21.819,
+   15.887,
    "Outcome: changed"
   ],
   [
-   21.819,
-   "Artifacts: /workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/d7237f878de54702875ae12e6d4af678"
+   15.887,
+   "Artifacts: /workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/d94ed2a9e6494069b1d387ee17d7e3d5"
   ],
   [
-   21.819,
-   "Report: /workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/d7237f878de54702875ae12e6d4af678/report.md"
+   15.887,
+   "Report: /workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/d94ed2a9e6494069b1d387ee17d7e3d5/report.md"
   ]
  ]
 }

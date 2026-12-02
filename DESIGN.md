@@ -359,7 +359,7 @@ A capture of what a lesson produces (a terminal trace, the first prompt, a repor
 - **Plain captures:** `05-image-change.webp` and `D-no-sandbox.webp` keep the frame without marks; `04-comparison.webp` shows a recorded `comparison.png` exactly as the agent received it, in a 1 px Terminal Rule border with 8 px corners; report captures render `report.md` as a ruled Markdown page with framed screenshots.
 
 ### Walkthrough animation
-- **File:** `walkthrough.gif`, 880 by 620, 18 frames, about 27 seconds, looping, 128 colors without dithering and under 3 MiB (a test holds it between 15 and 35 seconds). It replays recorded lines at a compressed pace and ends on the report.
+- **File:** `walkthrough.gif`, 880 by 620, 16 frames, about 25 seconds, looping, 128 colors without dithering and under 3 MiB (a test holds it between 15 and 35 seconds). It replays recorded lines at a compressed pace and ends on the report.
 - **Reduced motion:** served through `<picture>`, where a `<source media="(prefers-reduced-motion: reduce)">` points at `walkthrough-poster.webp`, a still from near the end; `width="880" height="620"` reserves the space.
 - **Caption:** "Silent replay of real runs recorded in a Codespace, sped up.", inside an open fold the reader can close.
 

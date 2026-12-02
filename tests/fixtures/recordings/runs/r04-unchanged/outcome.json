@@ -1,5 +1,5 @@
 {
   "status": "unchanged",
-  "summary": "The webpage at http://127.0.0.1:8000/ shows no meaningful changes since the previous capture. Both the layout and all visible content (Orbit title, pricing cards, footer text) remain identical. Only minor rendering noise is visible, which is not a meaningful change.",
+  "summary": "The webpage at http://127.0.0.1:8000/ shows no meaningful changes compared to the previous capture. Both versions display identical content: the \"Orbit\" heading, description text, two pricing cards (Starter plan and Launch marker), and footer text. No visible differences in text, layout, or imagery were detected.",
   "changes": []
 }

@@ -1,7 +1,7 @@
 {
   "status": "changed",
-  "summary": "The Launch marker icon color changed from blue to green. This is a meaningful visual change on the page.",
+  "summary": "The Launch marker badge icon color changed from blue to green. This is a meaningful visual change on the page.",
   "changes": [
-    "Launch marker icon color changed from blue to green - visible in the right panel of the comparison"
+    "Launch marker badge icon color changed from blue to green"
   ]
 }

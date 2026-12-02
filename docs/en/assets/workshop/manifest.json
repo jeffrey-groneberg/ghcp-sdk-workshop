@@ -62,9 +62,9 @@
     "file": "walkthrough.gif",
     "width": 880,
     "height": 620,
-    "frames": 18,
-    "duration_seconds": 26.64,
-    "bytes": 644715,
+    "frames": 16,
+    "duration_seconds": 24.57,
+    "bytes": 386465,
     "poster": "walkthrough-poster.webp"
   }
 }

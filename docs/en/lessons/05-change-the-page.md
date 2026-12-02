@@ -85,7 +85,7 @@ with:
 ```
 
 Run again. The agent should report the marker's new color. In our recorded run
-its summary read: "The Launch marker icon color changed from blue to green."
+its summary read: "The Launch marker badge icon color changed from blue to green."
 
 ![The launch marker card before and after the edit: the circle turns from blue to green; the text is unchanged.](../assets/workshop/05-image-change.webp){ width="1060" loading="lazy" }
 

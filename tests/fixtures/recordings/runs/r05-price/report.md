@@ -1,16 +1,16 @@
 # Webpage change report
 
 **URL:** http://127.0.0.1:8000/
-**Before:** 2026-12-02T06:27:35.365484+00:00
-**After:** 2026-12-02T06:28:02.743089+00:00
+**Before:** 2026-12-02T08:10:05.852957+00:00
+**After:** 2026-12-02T08:10:21.683071+00:00
 
 ## Summary
 
-The Starter plan price has changed from \$19/month to \$29/month. All other elements remain unchanged.
+The Starter plan price has been updated from \$19/month to \$29/month on the Orbit landing page.
 
 ## Observed changes
 
-- The Starter plan pricing has changed from \$19 / month to \$29 / month
+- Starter plan price changed from \$19/month to \$29/month
 
 ## Screenshots
 

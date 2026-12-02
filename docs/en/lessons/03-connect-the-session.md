@@ -173,7 +173,7 @@ report, because there is nothing to compare yet. If an earlier run already
 recorded a baseline, for example `watch.py` or a second try at this lesson,
 you see `Outcome: unchanged` instead; that is fine. Your trace looks
 like the picture above; the order, any retries, and the cost are the model's
-choices. A run takes about half a minute.
+choices. A run takes 15 to 30 seconds.
 
 A `[blocked]` line is the guard explaining an invalid request, for example
 `finish_run` before the screenshot was viewed. The model reads the reason and

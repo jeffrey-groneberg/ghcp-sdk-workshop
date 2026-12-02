@@ -2,31 +2,31 @@
  "name": "r02-tools",
  "command": "python -c \"from starter import allowed_tools; print(*allowed_tools().to_list(), sep='\\n')\"",
  "exit": 0,
- "duration": 2.69,
+ "duration": 1.472,
  "lines": [
   [
-   2.271,
+   1.377,
    "builtin:view"
   ],
   [
-   2.271,
+   1.377,
    "custom:finish_run"
   ],
   [
-   2.271,
-   "mcp:playwright-browser_navigate"
+   1.377,
+   "mcp:web-browser_navigate"
   ],
   [
-   2.271,
-   "mcp:playwright-browser_snapshot"
+   1.377,
+   "mcp:web-browser_snapshot"
   ],
   [
-   2.271,
-   "mcp:playwright-browser_wait_for"
+   1.377,
+   "mcp:web-browser_wait_for"
   ],
   [
-   2.271,
-   "mcp:playwright-browser_take_screenshot"
+   1.377,
+   "mcp:web-browser_take_screenshot"
   ]
  ]
 }

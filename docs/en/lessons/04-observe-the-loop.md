@@ -66,9 +66,9 @@ print(f"Outcome: {result.status}")
 ```
 
 The guard enforces this rule: here `view` may open only `comparison.png`, once
-per capture, and `finish_run` fails until the model has viewed it. In the
-picture, the `[blocked] view` line is this rule at work: the model first asked
-for another file, and the guard named `comparison.png`.
+per capture, and `finish_run` fails until the model has viewed it. If the
+model asks for another file, a `[blocked] view` line names `comparison.png`,
+and the model retries.
 
 ### 1. Run it again
 
@@ -110,8 +110,8 @@ order:
 
 The credits line comes from the session's usage metrics,
 `session.rpc.usage.get_metrics()`, an API group the 2.0.4 source marks
-experimental. In our recorded runs, a run cost about 2 AI credits with
-`claude-haiku-4.5` and about 0.25 with `gpt-5.6-luna`.
+experimental. In our recorded runs, a run cost about 1.4 AI credits with
+`claude-haiku-4.5` and about 0.2 with `gpt-5.6-luna`.
 
 **Catch up:** run `python checkpoints/restore.py 03`, then run
 `python starter.py http://127.0.0.1:8000/` twice.

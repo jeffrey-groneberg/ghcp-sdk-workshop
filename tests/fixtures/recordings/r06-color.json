@@ -2,55 +2,51 @@
  "name": "r06-color",
  "command": "python starter.py http://127.0.0.1:8000/",
  "exit": 0,
- "duration": 20.395,
+ "duration": 16.328,
  "lines": [
   [
-   1.604,
+   1.41,
    "Signed in as jeffrey-groneberg (env)"
   ],
   [
-   9.512,
-   "[tool] playwright-browser_navigate"
+   7.556,
+   "[tool] web-browser_navigate"
   ],
   [
-   9.512,
+   9.773,
+   "[tool] web-browser_take_screenshot"
+  ],
+  [
+   11.271,
    "[blocked] view: View only comparison.png, which shows the previous and current captures side by side."
   ],
   [
-   12.662,
-   "[tool] playwright-browser_take_screenshot"
-  ],
-  [
-   12.663,
-   "[blocked] view: Capture after.png with Playwright before viewing it; the runner then builds comparison.png."
-  ],
-  [
-   15.775,
+   12.481,
    "[tool] view comparison.png"
   ],
   [
-   18.97,
+   15.129,
    "[tool] finish_run"
   ],
   [
-   18.993,
-   "AI credits: 1.85 this run (cap 30)"
+   15.147,
+   "AI credits: 1.48 this run (cap 30)"
   ],
   [
-   18.993,
-   "Session journal: /workspaces/ghcp-sdk-workshop/.webwatch/copilot-home/session-state/0b995eaf-899a-46a2-9c48-dcef3ea14530/events.jsonl"
+   15.147,
+   "Session journal: /workspaces/ghcp-sdk-workshop/.webwatch/copilot-home/session-state/b762a8b0-d700-4e65-b5da-6e47bde0188b/events.jsonl"
   ],
   [
-   20.061,
+   16.195,
    "Outcome: changed"
   ],
   [
-   20.061,
-   "Artifacts: /workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/0710ff6496814e0fa282036b4d7b3ebe"
+   16.195,
+   "Artifacts: /workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/26ec820d692e4554914b41b4df791c98"
   ],
   [
-   20.061,
-   "Report: /workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/0710ff6496814e0fa282036b4d7b3ebe/report.md"
+   16.195,
+   "Report: /workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/26ec820d692e4554914b41b4df791c98/report.md"
   ]
  ]
 }

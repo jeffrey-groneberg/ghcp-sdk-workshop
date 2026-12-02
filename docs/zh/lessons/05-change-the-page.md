@@ -70,7 +70,7 @@ python starter.py http://127.0.0.1:8000/
 <circle cx="100" cy="90" r="70" fill="#16a34a"/>
 ```
 
-再运行一次。智能体应该会报告标记的新颜色。在我们录制的运行中，它的摘要写道："The Launch marker icon color changed from blue to green."（发射标记图标的颜色从蓝色变成了绿色。）
+再运行一次。智能体应该会报告标记的新颜色。在我们录制的运行中，它的摘要写道："The Launch marker badge icon color changed from blue to green."（发射标记徽章图标的颜色从蓝色变成了绿色。）
 
 ![编辑前后的发射标记卡片：圆形从蓝色变为绿色；文字没有变化。](../assets/workshop/05-image-change.webp){ width="1060" loading="lazy" }
 

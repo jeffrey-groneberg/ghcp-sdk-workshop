@@ -2,74 +2,74 @@
  "name": "r08-cap29",
  "command": "python starter.py http://127.0.0.1:8000/ --max-credits 29",
  "exit": 1,
- "duration": 3.701,
+ "duration": 3.24,
  "lines": [
   [
-   1.671,
+   1.429,
    "Signed in as jeffrey-groneberg (env)"
   ],
   [
-   2.396,
+   2.129,
    "JsonRpcClient.request JSON-RPC request finished"
   ],
   [
-   2.396,
+   2.129,
    "Traceback (most recent call last):"
   ],
   [
-   2.396,
+   2.129,
    "  File \"/workspaces/ghcp-sdk-workshop/.venv/lib/python3.12/site-packages/copilot/_jsonrpc.py\", line 314, in request"
   ],
   [
-   2.396,
+   2.129,
    "    result = await future"
   ],
   [
-   2.396,
+   2.129,
    "             ^^^^^^^^^^^^"
   ],
   [
-   2.396,
+   2.129,
    "copilot._jsonrpc.JsonRpcError: JSON-RPC Error -32603: Request session.create failed with message: session construction failed: GenericFailure, Minimum session limit is 30 AI credits."
   ],
   [
-   2.405,
+   2.134,
    "CopilotClient.create_session failed"
   ],
   [
-   2.405,
+   2.134,
    "Traceback (most recent call last):"
   ],
   [
-   2.405,
+   2.134,
    "  File \"/workspaces/ghcp-sdk-workshop/.venv/lib/python3.12/site-packages/copilot/client.py\", line 4480, in create_session"
   ],
   [
-   2.405,
+   2.134,
    "    response = await rpc_client.request("
   ],
   [
-   2.405,
+   2.134,
    "               ^^^^^^^^^^^^^^^^^^^^^^^^^"
   ],
   [
-   2.405,
+   2.134,
    "  File \"/workspaces/ghcp-sdk-workshop/.venv/lib/python3.12/site-packages/copilot/_jsonrpc.py\", line 314, in request"
   ],
   [
-   2.405,
+   2.134,
    "    result = await future"
   ],
   [
-   2.405,
+   2.134,
    "             ^^^^^^^^^^^^"
   ],
   [
-   2.405,
+   2.134,
    "copilot._jsonrpc.JsonRpcError: JSON-RPC Error -32603: Request session.create failed with message: session construction failed: GenericFailure, Minimum session limit is 30 AI credits."
   ],
   [
-   3.409,
+   3.136,
    "Error: JSON-RPC Error -32603: Request session.create failed with message: session construction failed: GenericFailure, Minimum session limit is 30 AI credits."
   ]
  ]

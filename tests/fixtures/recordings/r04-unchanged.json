@@ -2,55 +2,43 @@
  "name": "r04-unchanged",
  "command": "python starter.py http://127.0.0.1:8000/",
  "exit": 0,
- "duration": 25.45,
+ "duration": 15.62,
  "lines": [
   [
-   2.421,
+   1.404,
    "Signed in as jeffrey-groneberg (env)"
   ],
   [
-   9.427,
-   "[tool] playwright-browser_navigate"
+   6.704,
+   "[tool] web-browser_navigate"
   ],
   [
-   12.394,
-   "[tool] playwright-browser_take_screenshot"
+   9.16,
+   "[tool] web-browser_take_screenshot"
   ],
   [
-   15.677,
-   "[blocked] view: View only comparison.png, which shows the previous and current captures side by side."
-  ],
-  [
-   17.276,
+   10.662,
    "[tool] view comparison.png"
   ],
   [
-   20.214,
-   "[blocked] playwright-browser_snapshot: Return the page snapshot inline; do not write another file."
-  ],
-  [
-   21.367,
-   "[tool] playwright-browser_snapshot"
-  ],
-  [
-   24.015,
+   14.442,
    "[tool] finish_run"
   ],
   [
-   24.046,
-   "AI credits: 2.06 this run (cap 30)"
+   14.458,
+   "AI credits: 1.31 this run (cap 30)"
   ],
   [
-   24.046,
-   "Session journal: /workspaces/ghcp-sdk-workshop/.webwatch/copilot-home/session-state/e8d89673-03f2-4dc0-8053-5633acc406c8/events.jsonl"
+   14.458,
+   "Session journal: /workspaces/ghcp-sdk-workshop/.webwatch/copilot-home/session-state/4739a2aa-bba0-4d30-b277-c3f692c50a33/events.jsonl"
   ],
   [
-   25.126,
+   15.503,
    "Outcome: unchanged"
   ],
   [
-   25.126,
-   "Artifacts: /workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/75790d4687574b6e8043c6730b1d2a9e"
+   15.503,
+   "Artifacts: /workspaces/ghcp-sdk-workshop/.webwatch/a1051454d432a282b8fcad5e585f6964613717b8e981c1ef78ca94a8bb5581ed/runs/1dfcb11390c74a75bd05ea9b973a958c"
   ]
  ]
 }
